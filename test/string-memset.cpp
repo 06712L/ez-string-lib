@@ -30,10 +30,12 @@ TEST(memset, normal) {
 		} catch (const std::exception &error) {
 			FAIL() << "Memory alloc fail\n";
 		}
-		EXPECT_EQ(std::memcmp(ez_string::ez_memset(ez_test.data(),
-												   static_cast<char>(c), c),
-							  std::memset(std_test.data(), static_cast<unsigned char>(c), c), c),
-				  0)
+		EXPECT_EQ(
+			std::memcmp(
+				ez_string::ez_memset(ez_test.data(), static_cast<char>(c), c),
+				std::memset(std_test.data(), static_cast<unsigned char>(c), c),
+				c),
+			0)
 			<< "uc: " << c << "\n";
 	}
 }
