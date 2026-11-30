@@ -471,7 +471,7 @@ FORTRAN_COMMENT_AFTER  = 72
 #---------------------------------------------------------------------------
 
 
-SOURCE_BROWSER         = NO
+SOURCE_BROWSER         = YES
 
 
 INLINE_SOURCES         = NO
