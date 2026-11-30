@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1
- * @date 2026-11-27
+ * @date 2026-11-30
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -73,7 +73,7 @@ char *ez_strcpy(char *target, const char *str);
  * @retval NULL target or str is NULL; also set errno to EINVAL
  *
  * @note if n is 0, do nothing and return a pointer to the target
- * @note Always appends a null terminator to the target string
+ * @note appends a null terminator to the target string if n is not 0
  *
  * @see ez_memcpy()
  */
@@ -142,6 +142,8 @@ char *ez_strdup(const char *str);
  * @return char* the memory address of the allocated string
  * @retval NULL str is NULL; also set errno to EINVAL
  * @retval NULL allocation failure; also set errno to ENOMEM
+ *
+ * @note appends a null terminator to the target string if n is not 0
  *
  * @see ez_strncpy()
  */
