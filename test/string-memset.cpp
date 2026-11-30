@@ -21,19 +21,19 @@ TEST_F(ERRNO_TEST, memset_n_zero) {
 }
 
 TEST(memset, normal) {
-	for (unsigned char uc = 0; uc <= UINT8_MAX; uc++) {
+	for (uint16_t c = 0; c <= UINT8_MAX; c++) {
 		std::vector<char> ez_test;
 		std::vector<char> std_test;
 		try {
-			ez_test.reserve(test_lib::max(uc, static_cast<unsigned char>(1)));
-			std_test.reserve(test_lib::max(uc, static_cast<unsigned char>(1)));
+			ez_test.reserve(test_lib::max(c, static_cast<uint16_t>(1)));
+			std_test.reserve(test_lib::max(c, static_cast<uint16_t>(1)));
 		} catch (const std::exception &error) {
 			FAIL() << "Memory alloc fail\n";
 		}
 		EXPECT_EQ(std::memcmp(ez_string::ez_memset(ez_test.data(),
-												   static_cast<char>(uc), uc),
-							  std::memset(std_test.data(), uc, uc), uc),
+												   static_cast<char>(c), c),
+							  std::memset(std_test.data(), static_cast<unsigned char>(c), c), c),
 				  0)
-			<< "uc: " << uc << "\n";
+			<< "uc: " << c << "\n";
 	}
 }
