@@ -231,6 +231,23 @@ bool ez_islower(const char c);
  */
 bool ez_isupper(const char c);
 
+/**
+ * @brief convert a memory area to a binary string
+ * 
+ * @param target target string
+ * @param src source memory
+ * @param n number of bytes to convert
+ * @param auto_realloc whether to automatically reallocate memory
+ * @return char* a pointer of target string
+ * @retval NULL either argument is NULL or n is 0; also set errno to EINVAL
+ * @retval NULL memory allocation failed; also set errno to ENOMEM
+ *
+ * @note if target is NULL but auto_realloc is true, allocate a new memory 
+ * @warning if auto_realloc is true, the function does not
+ * update the caller's pointer; the caller must use the returned pointer
+ */
+char *ez_tobin(char *target, const void *src, size_t n,  const bool auto_realloc);
+
 // Memory vvv
 
 enum ez_memcmp_error_code {
