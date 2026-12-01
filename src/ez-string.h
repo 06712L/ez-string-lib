@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1
- * @date 2026-11-30
+ * @date 2026-12-1
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -77,7 +77,7 @@ char *ez_strcpy(char *target, const char *str);
  *
  * @see ez_memcpy()
  */
-char *ez_strncpy(char *target, const char *str, const size_t n);
+char *ez_strncpy(char *target, const char *str, size_t n);
 
 /**
  * @brief locate a substring
@@ -270,7 +270,7 @@ enum ez_memcmp_error_code {
  * @see ez_strcmp()
  * @see EZ_MEMCMP_NULL
  */
-int ez_memcmp(const void *mem1, const void *mem2, const size_t n);
+int ez_memcmp(const void *mem1, const void *mem2, size_t n);
 
 /**
  * @brief fill memory with a character
@@ -283,7 +283,7 @@ int ez_memcmp(const void *mem1, const void *mem2, const size_t n);
  *
  * @note if n is 0, return a pointer to s and do nothing
  */
-void *ez_memset(void *s, const char c, const size_t n);
+void *ez_memset(void *s, const char c, size_t n);
 
 /**
  * @brief copy a memory area to the target
@@ -299,7 +299,7 @@ void *ez_memset(void *s, const char c, const size_t n);
  * @see ez_strcpy()
  * @see ez_strncpy()
  */
-void *ez_memcpy(void *target, const void *src, const size_t n);
+void *ez_memcpy(void *target, const void *src, size_t n);
 
 #ifdef __cplusplus
 }
