@@ -12,8 +12,7 @@ int ez_memcmp(const void *mem1, const void *mem2, size_t n) {
 	}
 	const unsigned char *ptr1 = (const unsigned char *)mem1,
 						*ptr2 = (const unsigned char *)mem2;
-	for (; n > 1 && *ptr1 == *ptr2;
-		 n--) // Avoid advancing beyond the last byte
+	for (; n > 1 && *ptr1 == *ptr2; n--) // Avoid advancing beyond the last byte
 	{
 		ptr1++, ptr2++;
 	}
