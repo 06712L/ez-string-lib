@@ -21,9 +21,8 @@ static inline char *strstr_2c(const unsigned char *uhaystack,
 		((uint32_t)uhaystack[0] << 16U) | (uint32_t)uhaystack[1];
 	uhaystack += 2; // check unfilled character
 	for (uint8_t c = *uhaystack; c != '\0' && needle != haystack;
-		 c = *++uhaystack) {
+		 c = *++uhaystack)
 		haystack = ((uint32_t)haystack << 16U) | c;
-	}
 	if (needle == haystack)
 		return (char *)uhaystack - 2;
 	return NULL;
@@ -37,10 +36,9 @@ static inline char *strstr_3c(const unsigned char *uhaystack,
 						((uint32_t)uhaystack[1] << 8U) | (uint32_t)uhaystack[2];
 	uhaystack += 3; // check unfilled character
 	for (uint8_t c = *uhaystack; c != '\0' && needle != haystack;
-		 c = *++uhaystack) {
+		 c = *++uhaystack)
 		haystack = ((uint32_t)uhaystack[-2] << 16U) |
 				   ((uint32_t)uhaystack[-1] << 8U) | c;
-	}
 	if (needle == haystack)
 		return (char *)uhaystack - 3;
 	return NULL;
@@ -103,8 +101,9 @@ char *ez_strstr(const char *haystack, const char *needle) {
 	// Handle short str
 	if (uhaystack == NULL)
 		return NULL;
-	if (uneedle[1] == '\0')
+	if (uneedle[1] == '\0') {
 		return (char *)uhaystack;
+	}
 	else if (uneedle[2] == '\0') {
 		if (!check_size((const char *)uhaystack, 2))
 			return NULL;
@@ -127,9 +126,8 @@ char *ez_strstr(const char *haystack, const char *needle) {
 	size_t move_dist = (left_needle_len > right_needle_len) ? left_needle_len
 															: right_needle_len;
 	if (left_needle_len <= right_needle_len) {
-		if (ez_memcmp(uneedle, split, left_needle_len)) {
+		if (ez_memcmp(uneedle, split, left_needle_len))
 			move_dist = (left_needle_len > right_needle_len);
-		}
 	}
 
 	// Start search
@@ -137,22 +135,21 @@ char *ez_strstr(const char *haystack, const char *needle) {
 	while (1) {
 		size_t i = 0;
 		while (i < right_needle_len) {
-			if (uh_ptr[i] == '\0') {
+			if (uh_ptr[i] == '\0')
 				return NULL;
-			}
-			if (split[i] != uh_ptr[i]) {
+			
+			if (split[i] != uh_ptr[i])
 				break;
-			}
+			
 			i++;
 		}
 		if (i == right_needle_len) {
 			const unsigned char *left_ptr = uh_ptr - left_needle_len;
 			if (ez_memcmp(split - left_needle_len, left_ptr, left_needle_len) ==
-				0) {
+				0)
 				return (char *)left_ptr;
-			} else {
+			else
 				uh_ptr += move_dist;
-			}
 		} else {
 			uh_ptr += i + 1;
 			continue;

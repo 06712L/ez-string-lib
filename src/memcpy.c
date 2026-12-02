@@ -8,14 +8,12 @@ void *ez_memcpy(void *target, const void *src, size_t n) {
 		errno = EINVAL;
 		return NULL;
 	}
-	if (n == 0) {
+	if (n == 0)
 		return target;
-	}
 
 	const unsigned char *src_ptr = (unsigned char *)src;
 	unsigned char *target_ptr = (unsigned char *)target;
-	for (; n > 0; n--, src_ptr++, target_ptr++) {
+	for (; n > 0; n--, src_ptr++, target_ptr++)
 		*target_ptr = *src_ptr;
-	}
 	return target;
 }

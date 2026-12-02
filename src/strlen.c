@@ -11,8 +11,7 @@ size_t ez_strlen(const char *str) {
 	}
 	const char *str_ptr = str;
 	size_t len = 0;
-	while (*str_ptr != '\0') {
+	while (*str_ptr != '\0')
 		len++, str_ptr++;
-	}
 	return len;
 }

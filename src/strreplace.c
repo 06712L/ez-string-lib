@@ -51,9 +51,8 @@ char *ez_strreplace(char *str, const char *target_str, const char *replace_str,
 		errno = EINVAL;
 		return NULL;
 	}
-	if (str[0] == '\0') {
+	if (str[0] == '\0')
 		return NULL;
-	}
 
 	// Set size
 	const size_t target_str_len = ez_strlen(target_str);
@@ -80,11 +79,10 @@ char *ez_strreplace(char *str, const char *target_str, const char *replace_str,
 			if (node_head == NULL)
 				node_head = node_tail;
 			if (change_size) {
-				if (rt_diff > 0) {
+				if (rt_diff > 0)
 					after_replace_size += (size_t)rt_diff;
-				} else {
+				else
 					after_replace_size -= (size_t)-rt_diff;
-				}
 				if (replace_mode == EZ_STRREPLACE_LAST)
 					change_size = false;
 			}
@@ -163,6 +161,7 @@ char *ez_strreplace(char *str, const char *target_str, const char *replace_str,
 		(void)ez_strcpy(str, tmp_str);
 		free(tmp_str);
 		return str;
-	} else
+	} else {
 		return tmp_str;
+	}
 }
