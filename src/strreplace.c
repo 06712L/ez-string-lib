@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include <sys/types.h>
+typedef ptrdiff_t ssize_t;
 
 typedef struct replace_flag {
 	const char *flag;
