@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1
- * @date 2026-12-1
+ * @date 2026-12-2
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -100,7 +100,7 @@ char *ez_strstr(const char *haystack, const char *needle);
  * @return char* the memory address of the first occurrence of the character in
  * the string
  * @retval NULL character not found; errno is unchanged
- * @retval NULL s is NULL; set errno to EINVAL
+ * @retval NULL s is NULL; also set errno to EINVAL
  *
  * @note if c is the null character, return the memory address of the end of the
  * string
@@ -115,7 +115,7 @@ char *ez_strchr(const char *s, const char c);
  * @return char* the memory address of the last occurrence of the character in
  * the string
  * @retval NULL character not found; errno is unchanged
- * @retval NULL s is NULL; set errno to EINVAL
+ * @retval NULL s is NULL; also set errno to EINVAL
  *
  * @note if c is the null character, return the memory address of the end of the
  * string
@@ -300,6 +300,32 @@ void *ez_memset(void *s, const char c, size_t n);
  * @see ez_strncpy()
  */
 void *ez_memcpy(void *target, const void *src, size_t n);
+
+/**
+ * @brief locate a character in a memory area
+ *
+ * @param s memory to search
+ * @param c the target character
+ * @param n number of bytes to search
+ * @return char* the memory address of the first occurrence of the character in
+ * the memory
+ * @retval NULL character not found; errno is unchanged
+ * @retval NULL s is NULL or n is 0; also set errno to EINVAL
+ */
+void *ez_memchr(const void *s, const char c, size_t n);
+
+/**
+ * @brief locate a character in a memory area
+ *
+ * @param s memory to search
+ * @param c the target character
+ * @param n number of bytes to search
+ * @return char* the memory address of the last occurrence of the character in
+ * the memory
+ * @retval NULL character not found; errno is unchanged
+ * @retval NULL s is NULL or n is 0; also set errno to EINVAL
+ */
+void *ez_memrchr(const void *s, const char c, size_t n);
 
 #ifdef __cplusplus
 }
