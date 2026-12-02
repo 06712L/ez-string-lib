@@ -17,7 +17,8 @@
 #include <stddef.h>
 
 #ifdef __cplusplus
-namespace ez_string {
+namespace ez_string
+{
 extern "C" {
 #endif
 
@@ -33,7 +34,7 @@ extern "C" {
 size_t ez_strlen(const char *str);
 
 enum ez_strcmp_error_code {
-	EZ_STRCMP_NULL = 256,
+    EZ_STRCMP_NULL = 256,
 };
 /**
  * @brief compare two strings
@@ -150,9 +151,9 @@ char *ez_strdup(const char *str);
 char *ez_strndup(const char *str, size_t n);
 
 typedef enum ez_strreplace_replace_mode {
-	EZ_STRREPLACE_FIRST = 0,
-	EZ_STRREPLACE_LAST = 1,
-	EZ_STRREPLACE_ALL = 2,
+    EZ_STRREPLACE_FIRST = 0,
+    EZ_STRREPLACE_LAST = 1,
+    EZ_STRREPLACE_ALL = 2,
 } ez_strreplace_replace_mode;
 /**
  * @brief replace a target string with a replacement string in a string
@@ -190,8 +191,8 @@ typedef enum ez_strreplace_replace_mode {
  * @see EZ_STRREPLACE_ALL
  */
 char *ez_strreplace(char *str, const char *target_str, const char *replace_str,
-					enum ez_strreplace_replace_mode replace_mode, bool in_place,
-					bool auto_realloc);
+                    enum ez_strreplace_replace_mode replace_mode, bool in_place,
+                    bool auto_realloc);
 
 /**
  * @brief convert an uppercase ASCII character to lowercase
@@ -247,12 +248,12 @@ bool ez_isupper(const char c);
  * update the caller's pointer; the caller must use the returned pointer
  */
 char *ez_tobin(char *target, const void *src, size_t n,
-			   const bool auto_realloc);
+               const bool auto_realloc);
 
 // Memory vvv
 
 enum ez_memcmp_error_code {
-	EZ_MEMCMP_NULL = 256,
+    EZ_MEMCMP_NULL = 256,
 };
 /**
  * @brief compare two memory areas
