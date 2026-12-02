@@ -1,6 +1,5 @@
 BasedOnStyle:    Linux
 IndentWidth:     4
 TabWidth:        4
-UseTab:          ForIndentation
 LineEnding:      LF
 InsertNewlineAtEOF: true
