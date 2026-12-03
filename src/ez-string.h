@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1
- * @date 2026-12-2
+ * @date 2026-12-3
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -244,6 +244,7 @@ bool ez_isupper(const char c);
  * @retval NULL memory allocation failed; also set errno to ENOMEM
  *
  * @note if target is NULL but auto_realloc is true, allocate a new memory
+ * @note output example(char 'A'): "01000001\0"
  * @warning if auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
