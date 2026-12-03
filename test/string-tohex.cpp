@@ -57,7 +57,8 @@ TEST(tohex, int16_to_hex)
     for (int16_t i(INT16_MIN); i < INT16_MAX; i++) {
         errno = 0;
         std::unique_ptr<char[], decltype(&free)> ez_test(
-            ez_string::ez_tohex(nullptr, &i, sizeof(int16_t),  false, true), free);
+            ez_string::ez_tohex(nullptr, &i, sizeof(int16_t), false, true),
+            free);
         if (ez_test == nullptr && errno == ENOMEM) {
             FAIL() << "Memory alloc fail\n";
         }
@@ -78,7 +79,8 @@ TEST(tohex, string_to_hex)
     for (const std::string &str : test_lib::test_string) {
         errno = 0;
         std::unique_ptr<char[], decltype(&free)> ez_test(
-            ez_string::ez_tohex(nullptr, str.c_str(), str.size() + 1, true, true),
+            ez_string::ez_tohex(nullptr, str.c_str(), str.size() + 1, true,
+                                true),
             free);
         if (ez_test == nullptr && errno == ENOMEM) {
             FAIL() << "Memory alloc fail\n";

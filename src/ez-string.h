@@ -191,8 +191,8 @@ typedef enum ez_strreplace_replace_mode {
  * @see EZ_STRREPLACE_ALL
  */
 char *ez_strreplace(char *str, const char *target_str, const char *replace_str,
-                    const enum ez_strreplace_replace_mode replace_mode, bool in_place,
-                    bool auto_realloc);
+                    const enum ez_strreplace_replace_mode replace_mode,
+                    bool in_place, bool auto_realloc);
 
 /**
  * @brief convert an uppercase ASCII character to lowercase
@@ -268,7 +268,8 @@ char *ez_tobin(char *target, const void *src, size_t n,
  * @warning if auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
-char *ez_tohex(char *target, const void *src, size_t n, const bool upper, const bool auto_realloc);
+char *ez_tohex(char *target, const void *src, size_t n, const bool upper,
+               const bool auto_realloc);
 
 // Memory vvv
 
