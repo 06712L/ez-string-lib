@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1
- * @date 2026-12-3
+ * @date 2026-12-4
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -237,10 +237,10 @@ bool ez_isupper(const char c);
  *
  * @param target target string
  * @param src source memory
- * @param n number of bytes to convert
+ * @param width src bit width
  * @param auto_realloc whether to automatically reallocate memory
  * @return char* a pointer of target string
- * @retval NULL either argument is NULL or n is 0; also set errno to EINVAL
+ * @retval NULL either argument is NULL or width is 0; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
  *
  * @note if target is NULL but auto_realloc is true, allocate a new memory
@@ -248,19 +248,18 @@ bool ez_isupper(const char c);
  * @warning if auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
-char *ez_tobin(char *target, const void *src, size_t n,
-               const bool auto_realloc);
+char *ez_tobin(char *target, const void *src, size_t width,const bool auto_realloc);
 
 /**
  * @brief convert a memory area to a hexadecimal string
  *
  * @param target target string
  * @param src source memory
- * @param n number of bytes to convert
- * @param auto_realloc whether to automatically reallocate memory
+ * @param width src bit width
  * @param upper use uppercase
+ * @param auto_realloc whether to automatically reallocate memory
  * @return char* a pointer of target string
- * @retval NULL either argument is NULL or n is 0; also set errno to EINVAL
+ * @retval NULL either argument is NULL or width is 0; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
  *
  * @note if target is NULL but auto_realloc is true, allocate a new memory
@@ -268,8 +267,7 @@ char *ez_tobin(char *target, const void *src, size_t n,
  * @warning if auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
-char *ez_tohex(char *target, const void *src, size_t n, const bool upper,
-               const bool auto_realloc);
+char *ez_tohex(char *target, const void *src, size_t width, const bool upper, const bool auto_realloc);
 
 // Memory vvv
 

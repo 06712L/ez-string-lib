@@ -34,14 +34,14 @@ TEST_F(ERRNO_TEST, tobin_src_null_auto_realloc_false)
 TEST_F(ERRNO_TEST, tobin_target_null_auto_realloc_true)
 {
     std::unique_ptr<char[], decltype(&free)> str(
-        ez_string::ez_tobin(nullptr, "no", 3, true), free);
+        ez_string::ez_tobin(nullptr, "no", 24, true), free);
     EXPECT_NE(str.get(), nullptr);
     EXPECT_EQ(errno, 0);
 }
 
 TEST_F(ERRNO_TEST, tobin_target_null_auto_realloc_false)
 {
-    EXPECT_EQ(ez_string::ez_tobin(nullptr, "no", 3, false), nullptr);
+    EXPECT_EQ(ez_string::ez_tobin(nullptr, "no", 24, false), nullptr);
     EXPECT_EQ(errno, EINVAL);
 }
 
@@ -57,18 +57,11 @@ TEST(tobin, int16_to_bin)
     for (int16_t i(INT16_MIN); i < INT16_MAX; i++) {
         errno = 0;
         std::unique_ptr<char[], decltype(&free)> ez_test(
-            ez_string::ez_tobin(nullptr, &i, sizeof(int16_t), true), free);
+            ez_string::ez_tobin(nullptr, &i, INT16_WIDTH, true), free);
         if (ez_test == nullptr && errno == ENOMEM) {
             FAIL() << "Memory alloc fail\n";
         }
-        std::string std_test;
-        {
-            void *ptr = &i;
-            std_test += std::format("{:08b}", static_cast<unsigned char>(
-                                                  static_cast<char *>(ptr)[0]));
-            std_test += std::format("{:08b}", static_cast<unsigned char>(
-                                                  static_cast<char *>(ptr)[1]));
-        }
+        std::string std_test(std::format("{:016b}", static_cast<uint16_t>(i)));
         EXPECT_STREQ(ez_test.get(), std_test.c_str()) << "i: " << i << '\n';
     }
 }
@@ -77,10 +70,23 @@ TEST(tobin, string_to_bin)
 {
     for (const std::string &str : test_lib::test_string) {
         errno = 0;
-        std::unique_ptr<char[], decltype(&free)> ez_test(
-            ez_string::ez_tobin(nullptr, str.c_str(), str.size() + 1, true),
-            free);
-        if (ez_test == nullptr && errno == ENOMEM) {
+        std::string ez_test;
+        for (const char c : str) {
+            std::unique_ptr<char[], decltype(&free)> tmp_ptr(ez_string::ez_tobin(nullptr, &c, UINT8_WIDTH, true), free);
+            if(tmp_ptr == nullptr)
+            {
+                FAIL() << "Memory alloc fail\n";
+            }
+            try {
+                ez_test += tmp_ptr.get();
+            } catch (std::exception &) {
+                FAIL() << "Memory alloc fail\n";
+            }
+        }
+        try {
+            ez_test += (std::format("{:08b}", '\0'));
+            ez_test.push_back('\0');
+        } catch (std::exception &) {
             FAIL() << "Memory alloc fail\n";
         }
         std::string std_test;
@@ -98,7 +104,7 @@ TEST(tobin, string_to_bin)
         } catch (std::exception &) {
             FAIL() << "Memory alloc fail\n";
         }
-        EXPECT_STREQ(ez_test.get(), std_test.c_str())
+        EXPECT_EQ(ez_test, std_test)
             << "str: [" << str << "]\n";
     }
 }
