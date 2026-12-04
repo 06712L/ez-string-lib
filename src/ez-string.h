@@ -268,8 +268,8 @@ char *ez_tobin(char *target, const void *src, const size_t width,
  * @warning if auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
-char *ez_tohex(char *target, const void *src, const size_t width, const bool upper,
-               const bool auto_realloc);
+char *ez_tohex(char *target, const void *src, const size_t width,
+               const bool upper, const bool auto_realloc);
 
 // Memory vvv
 

@@ -33,7 +33,7 @@ char *ez_tobin(char *target, const void *src, const size_t width,
 #endif
     unsigned char *target_ptr = (unsigned char *)target;
     for (size_t tmp_width = width % 8; tmp_width <= width; tmp_width += 8) {
-        if(tmp_width == 0)
+        if (tmp_width == 0)
             tmp_width = 8;
         for (unsigned char bitmask =
                  0x80 >> ((tmp_width >= 8) ? 0 : 8 - tmp_width);

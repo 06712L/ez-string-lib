@@ -16,8 +16,8 @@ static char ctohex(unsigned char c)
         return 'a' + (c - 10);
 }
 
-char *ez_tohex(char *target, const void *src, const size_t width, const bool upper,
-               const bool auto_realloc)
+char *ez_tohex(char *target, const void *src, const size_t width,
+               const bool upper, const bool auto_realloc)
 {
     if (src == NULL || width == 0 || (target == NULL && !auto_realloc)) {
         errno = EINVAL;
@@ -43,7 +43,7 @@ char *ez_tohex(char *target, const void *src, const size_t width, const bool upp
 #endif
     unsigned char *target_ptr = (unsigned char *)target;
     for (size_t tmp_width = width % 8; tmp_width <= width; tmp_width += 8) {
-        if(tmp_width == 0)
+        if (tmp_width == 0)
             tmp_width = 8;
         for (unsigned char bitmask = (tmp_width >= 4) ? 0xF0 : 0xF; bitmask > 0;
              bitmask >>= 4) {
