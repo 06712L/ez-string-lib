@@ -72,9 +72,9 @@ TEST(tobin, string_to_bin)
         errno = 0;
         std::string ez_test;
         for (const char c : str) {
-            std::unique_ptr<char[], decltype(&free)> tmp_ptr(ez_string::ez_tobin(nullptr, &c, UINT8_WIDTH, true), free);
-            if(tmp_ptr == nullptr)
-            {
+            std::unique_ptr<char[], decltype(&free)> tmp_ptr(
+                ez_string::ez_tobin(nullptr, &c, UINT8_WIDTH, true), free);
+            if (tmp_ptr == nullptr) {
                 FAIL() << "Memory alloc fail\n";
             }
             try {
@@ -104,7 +104,6 @@ TEST(tobin, string_to_bin)
         } catch (std::exception &) {
             FAIL() << "Memory alloc fail\n";
         }
-        EXPECT_EQ(ez_test, std_test)
-            << "str: [" << str << "]\n";
+        EXPECT_EQ(ez_test, std_test) << "str: [" << str << "]\n";
     }
 }

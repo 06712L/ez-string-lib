@@ -72,9 +72,10 @@ TEST(tohex, string_to_hex)
         errno = 0;
         std::string ez_test;
         for (const char c : str) {
-            std::unique_ptr<char[], decltype(&free)> tmp_ptr(ez_string::ez_tohex(nullptr, &c, UINT8_WIDTH, true, true), free);
-            if(tmp_ptr == nullptr)
-            {
+            std::unique_ptr<char[], decltype(&free)> tmp_ptr(
+                ez_string::ez_tohex(nullptr, &c, UINT8_WIDTH, true, true),
+                free);
+            if (tmp_ptr == nullptr) {
                 FAIL() << "Memory alloc fail\n";
             }
             try {
@@ -104,7 +105,6 @@ TEST(tohex, string_to_hex)
         } catch (std::exception &) {
             FAIL() << "Memory alloc fail\n";
         }
-        EXPECT_EQ(ez_test, std_test)
-            << "str: [" << str << "]\n";
+        EXPECT_EQ(ez_test, std_test) << "str: [" << str << "]\n";
     }
 }

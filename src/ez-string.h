@@ -248,7 +248,8 @@ bool ez_isupper(const char c);
  * @warning if auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
-char *ez_tobin(char *target, const void *src, size_t width,const bool auto_realloc);
+char *ez_tobin(char *target, const void *src, size_t width,
+               const bool auto_realloc);
 
 /**
  * @brief convert a memory area to a hexadecimal string
@@ -267,7 +268,8 @@ char *ez_tobin(char *target, const void *src, size_t width,const bool auto_reall
  * @warning if auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
-char *ez_tohex(char *target, const void *src, size_t width, const bool upper, const bool auto_realloc);
+char *ez_tohex(char *target, const void *src, size_t width, const bool upper,
+               const bool auto_realloc);
 
 // Memory vvv
 

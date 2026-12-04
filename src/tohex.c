@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
+#include "endian.h"
 #include "ez-string.h"
 #include <errno.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdlib.h>
-#include "endian.h"
 
 static char ctohex(unsigned char c)
 {
@@ -16,14 +16,15 @@ static char ctohex(unsigned char c)
         return 'a' + (c - 10);
 }
 
-char *ez_tohex(char *target, const void *src, size_t width, const bool upper, const bool auto_realloc)
+char *ez_tohex(char *target, const void *src, size_t width, const bool upper,
+               const bool auto_realloc)
 {
     if (src == NULL || width == 0 || (target == NULL && !auto_realloc)) {
         errno = EINVAL;
         return NULL;
     }
     if (auto_realloc) {
-        char *tmp_ptr = realloc(target,  width + 1);
+        char *tmp_ptr = realloc(target, width + 1);
         if (tmp_ptr == NULL) {
             errno = ENOMEM;
             return NULL;
@@ -31,17 +32,19 @@ char *ez_tohex(char *target, const void *src, size_t width, const bool upper, co
         target = tmp_ptr;
     }
 
-    #ifdef ENDIAN_LE
-    const unsigned char *src_ptr = (const unsigned char *)src + (width / 8 + (width % 8 != 0)) - 1; // The movement distance includes the current byte
-    #define SRC_PTR_MOVE src_ptr--
-    #else
+#ifdef ENDIAN_LE
+    const unsigned char *src_ptr =
+        (const unsigned char *)src + (width / 8 + (width % 8 != 0)) -
+        1; // The movement distance includes the current byte
+#define SRC_PTR_MOVE src_ptr--
+#else
     const unsigned char *src_ptr = (const unsigned char *)src;
-    #define SRC_PTR_MOVE src_ptr++
-    #endif
+#define SRC_PTR_MOVE src_ptr++
+#endif
     unsigned char *target_ptr = (unsigned char *)target;
-    for(; width != 0; width -= (width >= 8) ? 8:width)
-    {
-        for (unsigned char bitmask = (width >= 4) ? 0xF0:0xF; bitmask > 0; bitmask >>= 4) {
+    for (; width != 0; width -= (width >= 8) ? 8 : width) {
+        for (unsigned char bitmask = (width >= 4) ? 0xF0 : 0xF; bitmask > 0;
+             bitmask >>= 4) {
             const unsigned char tmp = (bitmask & *src_ptr);
             *target_ptr = (unsigned char)((upper) ? ez_toupper(ctohex(tmp))
                                                   : ctohex(tmp));
@@ -49,7 +52,7 @@ char *ez_tohex(char *target, const void *src, size_t width, const bool upper, co
         }
         SRC_PTR_MOVE;
     }
-    #undef SRC_PTR_MOVE
+#undef SRC_PTR_MOVE
     *target_ptr = '\0';
     return target;
 }
