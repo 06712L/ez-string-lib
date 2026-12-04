@@ -24,7 +24,7 @@ char *ez_tohex(char *target, const void *src, const size_t width,
         return NULL;
     }
     if (auto_realloc) {
-        char *tmp_ptr = realloc(target, width + 1);
+        char *tmp_ptr = realloc(target, width / 4 + (width % 4 != 0) + 1);
         if (tmp_ptr == NULL) {
             errno = ENOMEM;
             return NULL;
