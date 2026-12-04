@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-char *ez_tobin(char *target, const void *src, size_t width,
+char *ez_tobin(char *target, const void *src, const size_t width,
                const bool auto_realloc)
 {
     if (src == NULL || width == 0 || (target == NULL && !auto_realloc)) {
@@ -32,9 +32,11 @@ char *ez_tobin(char *target, const void *src, size_t width,
 #define SRC_PTR_MOVE src_ptr++
 #endif
     unsigned char *target_ptr = (unsigned char *)target;
-    for (; width != 0; width -= (width >= 8) ? 8 : width) {
+    for (size_t tmp_width = width % 8; tmp_width <= width; tmp_width += 8) {
+        if(tmp_width == 0)
+            tmp_width = 8;
         for (unsigned char bitmask =
-                 0x80 >> ((width >= 8) ? 0 : (unsigned char)(width & 0xFF));
+                 0x80 >> ((tmp_width >= 8) ? 0 : 8 - tmp_width);
              bitmask > 0; bitmask >>= 1) {
             *target_ptr = (bitmask & *src_ptr) ? '1' : '0';
             target_ptr++;

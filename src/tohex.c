@@ -16,7 +16,7 @@ static char ctohex(unsigned char c)
         return 'a' + (c - 10);
 }
 
-char *ez_tohex(char *target, const void *src, size_t width, const bool upper,
+char *ez_tohex(char *target, const void *src, const size_t width, const bool upper,
                const bool auto_realloc)
 {
     if (src == NULL || width == 0 || (target == NULL && !auto_realloc)) {
@@ -42,8 +42,10 @@ char *ez_tohex(char *target, const void *src, size_t width, const bool upper,
 #define SRC_PTR_MOVE src_ptr++
 #endif
     unsigned char *target_ptr = (unsigned char *)target;
-    for (; width != 0; width -= (width >= 8) ? 8 : width) {
-        for (unsigned char bitmask = (width >= 4) ? 0xF0 : 0xF; bitmask > 0;
+    for (size_t tmp_width = width % 8; tmp_width <= width; tmp_width += 8) {
+        if(tmp_width == 0)
+            tmp_width = 8;
+        for (unsigned char bitmask = (tmp_width >= 4) ? 0xF0 : 0xF; bitmask > 0;
              bitmask >>= 4) {
             const unsigned char tmp = (bitmask & *src_ptr);
             *target_ptr = (unsigned char)((upper) ? ez_toupper(ctohex(tmp))
