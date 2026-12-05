@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1
- * @date 2026-12-4
+ * @date 2026-12-5
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -169,6 +169,7 @@ typedef enum ez_strreplace_replace_mode {
  * @retval NULL an argument is invalid or target_str is an empty string; also
  * set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
+ * @retval NULL integer overflow if auto_realloc is true; also set errno to EOVERFLOW
  *
  * @note if in_place is false, auto_realloc is ignored
  * @note the function always allocates memory, so the caller must always handle

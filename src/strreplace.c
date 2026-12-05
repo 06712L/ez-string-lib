@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "ez-string.h"
+#include <asm-generic/errno.h>
 #include <errno.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -59,8 +60,15 @@ char *ez_strreplace(char *str, const char *target_str, const char *replace_str,
     // Set size
     const size_t target_str_len = ez_strlen(target_str);
     const size_t replace_str_len = ez_strlen(replace_str);
+    const size_t str_len = ez_strlen(str);
+    // handle integer overflow
+    if(str_len > SIZE_MAX - 1)
+    {
+        errno = EOVERFLOW;
+        return NULL;
+    }
     const ssize_t rt_diff = (ssize_t)replace_str_len - (ssize_t)target_str_len;
-    size_t after_replace_size = ez_strlen(str) + 1; // str_size + '\0'
+    size_t after_replace_size = str_len + 1; // str_size + '\0'
     replace_flag *node_head = NULL;
     replace_flag *node_tail = NULL;
     {
@@ -82,9 +90,27 @@ char *ez_strreplace(char *str, const char *target_str, const char *replace_str,
                 node_head = node_tail;
             if (change_size) {
                 if (rt_diff > 0)
+                {
+                    // handle integer overflow
+                    if(after_replace_size > SIZE_MAX - (size_t)rt_diff)
+                    {
+                        free_all_replace_flag(node_head);
+                        errno = EOVERFLOW;
+                        return NULL;
+                    }
                     after_replace_size += (size_t)rt_diff;
+                }
                 else
+                {
+                    // handle integer overflow
+                    if(after_replace_size < (size_t)-rt_diff)
+                    {
+                        free_all_replace_flag(node_head);
+                        errno = EOVERFLOW;
+                        return NULL;
+                    }
                     after_replace_size -= (size_t)-rt_diff;
+                }
                 if (replace_mode == EZ_STRREPLACE_LAST)
                     change_size = false;
             }
