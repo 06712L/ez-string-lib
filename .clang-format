@@ -1,5 +1,6 @@
 BasedOnStyle:    LLVM
 BreakBeforeBraces: Linux
+UseTab: AlignWithSpaces
 IndentWidth:     4
 TabWidth:        4
 LineEnding:      LF
