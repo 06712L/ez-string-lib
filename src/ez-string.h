@@ -130,6 +130,7 @@ char *ez_strrchr(const char *s, const char c);
  * @return char* the memory address of the allocated string
  * @retval NULL str is NULL; also set errno to EINVAL
  * @retval NULL allocation failure; also set errno to ENOMEM
+ * @retval NULL integer overflow; also set errno to EOVERFLOW
  *
  * @see ez_strcpy()
  */
@@ -143,6 +144,7 @@ char *ez_strdup(const char *str);
  * @return char* the memory address of the allocated string
  * @retval NULL str is NULL; also set errno to EINVAL
  * @retval NULL allocation failure; also set errno to ENOMEM
+ * @retval NULL integer overflow; also set errno to EOVERFLOW
  *
  * @note appends a null terminator to the target string if n is not 0
  *
