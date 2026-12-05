@@ -45,6 +45,7 @@ for _, kind in pairs({"static", "shared", "object"}) do
 			add_headerfiles("src/ez-string.h", {install=false})
             set_default(false)
         end
+        add_headerfiles("src/endian.h", {install=false})
         add_files("src/*.c")
     end)
 end
