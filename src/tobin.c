@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
 #include <stdlib.h>
 
 char *ez_tobin(char *target, const void *src, const size_t width,
@@ -14,6 +15,12 @@ char *ez_tobin(char *target, const void *src, const size_t width,
         return NULL;
     }
     if (auto_realloc) {
+        // handle integer overflow
+        if(width > SIZE_MAX - 1)
+        {
+            errno = EOVERFLOW;
+            return NULL;
+        }
         char *tmp_ptr = realloc(target, width + 1);
         if (tmp_ptr == NULL) {
             errno = ENOMEM;
