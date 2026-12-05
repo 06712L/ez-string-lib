@@ -16,11 +16,8 @@ jobs:
         with:
           xmake-version: '3.1.3'
 
-      - name: Install clang and clang++
-        run: sudo apt-get update && sudo apt-get install clang clang++ -y
-
       - name: Install ASan, UBSan and LSan
-        run: sudo apt-get install libasan8 libubsan1 liblsan0 -y
+        run: sudo apt-get update && sudo apt-get install libasan8 libubsan1 liblsan0 -y
 
       - name: Set Xmake config
         run: xmake f --toolchain=clang --ubsan=yes --asan=yes --lsan=yes --mode=debug -c -y
