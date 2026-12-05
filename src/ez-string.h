@@ -34,7 +34,7 @@ extern "C" {
 size_t ez_strlen(const char *str);
 
 enum ez_strcmp_error_code {
-    EZ_STRCMP_NULL = 256,
+	EZ_STRCMP_NULL = 256,
 };
 /**
  * @brief compare two strings
@@ -153,9 +153,9 @@ char *ez_strdup(const char *str);
 char *ez_strndup(const char *str, size_t n);
 
 typedef enum ez_strreplace_replace_mode {
-    EZ_STRREPLACE_FIRST = 0,
-    EZ_STRREPLACE_LAST = 1,
-    EZ_STRREPLACE_ALL = 2,
+	EZ_STRREPLACE_FIRST = 0,
+	EZ_STRREPLACE_LAST = 1,
+	EZ_STRREPLACE_ALL = 2,
 } ez_strreplace_replace_mode;
 /**
  * @brief replace a target string with a replacement string in a string
@@ -171,7 +171,8 @@ typedef enum ez_strreplace_replace_mode {
  * @retval NULL an argument is invalid or target_str is an empty string; also
  * set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
- * @retval NULL integer overflow if auto_realloc is true; also set errno to EOVERFLOW
+ * @retval NULL integer overflow if auto_realloc is true; also set errno to
+ * EOVERFLOW
  *
  * @note if in_place is false, auto_realloc is ignored
  * @note the function always allocates memory, so the caller must always handle
@@ -245,7 +246,8 @@ bool ez_isupper(const char c);
  * @return char* a pointer of target string
  * @retval NULL either argument is NULL or width is 0; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
- * @retval NULL integer overflow if auto_realloc is true; also set errno to EOVERFLOW
+ * @retval NULL integer overflow if auto_realloc is true; also set errno to
+ * EOVERFLOW
  *
  * @note if target is NULL but auto_realloc is true, allocate a new memory
  * @note output example(char 'A'): "01000001\0"
@@ -266,7 +268,8 @@ char *ez_tobin(char *target, const void *src, const size_t width,
  * @return char* a pointer of target string
  * @retval NULL either argument is NULL or width is 0; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
- * @retval NULL integer overflow if auto_realloc is true; also set errno to EOVERFLOW
+ * @retval NULL integer overflow if auto_realloc is true; also set errno to
+ * EOVERFLOW
  *
  * @note if target is NULL but auto_realloc is true, allocate a new memory
  * @note output example(char 'A'): "41\0"
@@ -279,7 +282,7 @@ char *ez_tohex(char *target, const void *src, const size_t width,
 // Memory vvv
 
 enum ez_memcmp_error_code {
-    EZ_MEMCMP_NULL = 256,
+	EZ_MEMCMP_NULL = 256,
 };
 /**
  * @brief compare two memory areas

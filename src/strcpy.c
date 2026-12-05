@@ -5,17 +5,17 @@
 
 char *ez_strcpy(char *target, const char *str)
 {
-    if (str == NULL || target == NULL) {
-        errno = EINVAL;
-        return NULL;
-    }
+	if (str == NULL || target == NULL) {
+		errno = EINVAL;
+		return NULL;
+	}
 
-    const char *str_ptr = str;
-    char *target_ptr = target;
-    while (*str_ptr != '\0') {
-        *target_ptr = *str_ptr;
-        target_ptr++, str_ptr++;
-    }
-    *target_ptr = '\0';
-    return target;
+	const char *str_ptr = str;
+	char *target_ptr = target;
+	while (*str_ptr != '\0') {
+		*target_ptr = *str_ptr;
+		target_ptr++, str_ptr++;
+	}
+	*target_ptr = '\0';
+	return target;
 }
