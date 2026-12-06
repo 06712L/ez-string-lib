@@ -3,6 +3,7 @@
 #include "ez-string.h"
 #include "test-lib.hpp"
 #include <cerrno>
+#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
 #include <exception>
@@ -50,6 +51,14 @@ TEST_F(ERRNO_TEST, tobin_n_zero)
 	char str[24]{0};
 	EXPECT_EQ(ez_string::ez_tobin(str, "no", 0, false), nullptr);
 	EXPECT_EQ(errno, EINVAL);
+}
+
+TEST_F(ERRNO_TEST, tobin_overflow)
+{
+	const std::size_t num = 0x6767676767676767;
+	std::unique_ptr<char[], decltype(&free)> str(ez_string::ez_tobin(nullptr, &num, SIZE_MAX, true), free);
+	EXPECT_EQ(str.get(), nullptr);
+	EXPECT_EQ(errno, EOVERFLOW);
 }
 
 TEST(tobin, int16_to_bin)

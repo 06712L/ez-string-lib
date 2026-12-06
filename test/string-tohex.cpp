@@ -52,6 +52,14 @@ TEST_F(ERRNO_TEST, tohex_n_zero)
 	EXPECT_EQ(errno, EINVAL);
 }
 
+TEST_F(ERRNO_TEST, tobin_overflow)
+{
+	const std::size_t num = 0x6767676767676767;
+	std::unique_ptr<char[], decltype(&free)> str(ez_string::ez_tohex(nullptr, &num, SIZE_MAX, false, true), free);
+	EXPECT_EQ(str.get(), nullptr);
+	EXPECT_EQ(errno, EOVERFLOW);
+}
+
 TEST(tohex, int16_to_hex)
 {
 	for (int16_t i(INT16_MIN); i < INT16_MAX; i++) {
