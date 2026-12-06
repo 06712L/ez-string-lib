@@ -16,7 +16,7 @@ char *ez_tobin(char *target, const void *src, const size_t width,
 	}
 	if (auto_realloc) {
 		// handle integer overflow
-		if (width > SIZE_MAX - 1) {
+		if (width == SIZE_MAX) {
 			errno = EOVERFLOW;
 			return NULL;
 		}
