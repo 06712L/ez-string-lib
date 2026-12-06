@@ -18,11 +18,9 @@ TEST(strdup, copy)
 	for (const std::string &str : test_lib::test_string) {
 		std::unique_ptr<char[], decltype(&free)> ez_test(
 			ez_string::ez_strdup(str.c_str()), &free);
-		std::unique_ptr<char[], decltype(&free)> std_test(strdup(str.c_str()),
-		                                                  &free);
-		if (ez_test == nullptr || std_test == nullptr) {
-			FAIL() << "Memory alloc fail\n";
-		}
+		std::unique_ptr<char[], decltype(&free)> std_test(strdup(str.c_str()), &free);
+		EXPECT_FALSE(ez_test == nullptr || std_test == nullptr) << "Memory alloc fail\n";
+
 		EXPECT_STREQ(ez_test.get(), std_test.get());
 	}
 }
