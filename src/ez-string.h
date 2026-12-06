@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1
- * @date 2026-12-5
+ * @date 2026-12-6
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -268,8 +268,6 @@ char *ez_tobin(char *target, const void *src, const size_t width,
  * @return char* a pointer of target string
  * @retval NULL either argument is NULL or width is 0; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
- * @retval NULL integer overflow if auto_realloc is true; also set errno to
- * EOVERFLOW
  *
  * @note if target is NULL but auto_realloc is true, allocate a new memory
  * @note output example(char 'A'): "41\0"
