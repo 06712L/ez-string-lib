@@ -75,7 +75,9 @@ TEST(strreplace, enable_in_place_disable_auto_realloc)
 		std::string ez_test;
 		{
 			std::string tmp_str(test_lib::test_string[index]);
-			(void)ez_string::ez_strreplace(tmp_str.data(), test.target_str.c_str(), test.replace_str.c_str(), test.replace_mode, true, false);
+			(void)ez_string::ez_strreplace(
+				tmp_str.data(), test.target_str.c_str(),
+				test.replace_str.c_str(), test.replace_mode, true, false);
 			EXPECT_NE(errno, ENOMEM) << "Memory alloc fail\n";
 			ez_test = tmp_str.c_str();
 		}

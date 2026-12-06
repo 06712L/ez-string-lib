@@ -31,7 +31,8 @@ TEST(strndup, copy_first_to_len_m1)
 			ez_string::ez_strndup(str.c_str(), n), &free);
 		std::unique_ptr<char[], decltype(&free)> std_test(
 			strndup(str.c_str(), n), &free);
-			EXPECT_FALSE(ez_test == nullptr || std_test == nullptr) << "Memory alloc fail\n";
+		EXPECT_FALSE(ez_test == nullptr || std_test == nullptr)
+		    << "Memory alloc fail\n";
 
 		EXPECT_STREQ(ez_test.get(), std_test.get());
 	}
@@ -51,7 +52,8 @@ TEST(strndup, copy_first_to_second)
 			ez_string::ez_strndup(str.c_str(), N), &free);
 		std::unique_ptr<char[], decltype(&free)> std_test(
 			strndup(str.c_str(), N), &free);
-			EXPECT_FALSE(ez_test == nullptr || std_test == nullptr) << "Memory alloc fail\n";
+		EXPECT_FALSE(ez_test == nullptr || std_test == nullptr)
+		    << "Memory alloc fail\n";
 
 		EXPECT_STREQ(ez_test.get(), std_test.get());
 	}

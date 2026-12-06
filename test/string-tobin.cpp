@@ -56,7 +56,8 @@ TEST_F(ERRNO_TEST, tobin_n_zero)
 TEST_F(ERRNO_TEST, tobin_overflow)
 {
 	const std::size_t num = 0x6767676767676767;
-	std::unique_ptr<char[], decltype(&free)> str(ez_string::ez_tobin(nullptr, &num, SIZE_MAX, true), free);
+	std::unique_ptr<char[], decltype(&free)> str(
+		ez_string::ez_tobin(nullptr, &num, SIZE_MAX, true), free);
 	EXPECT_EQ(str.get(), nullptr);
 	EXPECT_EQ(errno, EOVERFLOW);
 }
