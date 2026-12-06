@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "endian.h"
 #include "ez-string.h"
+#include <asm-generic/errno.h>
 #include <errno.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -25,14 +26,7 @@ char *ez_tohex(char *target, const void *src, const size_t width,
 		return NULL;
 	}
 	if (auto_realloc) {
-		const size_t w_d4 = width / 4;
-		const size_t p1 = width % 4 != 0;
-		// handle integer overflow
-		if (w_d4 > SIZE_MAX - p1 - 1) {
-			errno = EOVERFLOW;
-			return NULL;
-		}
-		char *tmp_ptr = realloc(target, w_d4 + p1 + 1);
+		char *tmp_ptr = realloc(target, width / 4 + (width % 4 != 0) + 1);
 		if (tmp_ptr == NULL) {
 			errno = ENOMEM;
 			return NULL;
