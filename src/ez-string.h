@@ -154,7 +154,7 @@ char *ez_strndup(const char *str, size_t n);
 
 /**
  * @brief concatenate two strings
- * 
+ *
  * @param target target string
  * @param src sourse string
  * @param in_place whether to modify the original string or create a new string
@@ -166,7 +166,8 @@ char *ez_strndup(const char *str, size_t n);
  * @retval NULL integer overflow if auto_realloc is true; also set errno to
  * EOVERFLOW
  *
- * @note if src is empty string and target is not NULL, return a pointer to target and do nothing
+ * @note if src is empty string and target is not NULL, return a pointer to
+ * target and do nothing
  * @note if in_place is false, auto_realloc is ignored
  * @warning if in_place is false, the returned string must be freed by the
  * caller
@@ -175,11 +176,12 @@ char *ez_strndup(const char *str, size_t n);
  * @warning if in_place is true and auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
-char *ez_strcat(char *target, const char *src, const bool in_place, const bool auto_realloc);
+char *ez_strcat(char *target, const char *src, const bool in_place,
+                const bool auto_realloc);
 
 /**
  * @brief concatenate two strings
- * 
+ *
  * @param target target string
  * @param src sourse string
  * @param n maximum number of src characters to concatenate
@@ -192,8 +194,10 @@ char *ez_strcat(char *target, const char *src, const bool in_place, const bool a
  * @retval NULL integer overflow if auto_realloc is true; also set errno to
  * EOVERFLOW
  *
- * @note if src is empty string and target is not NULL, return a pointer to target and do nothing
- * @note if n is 0 and either argument is not NULL, return a pointer to target and do nothing
+ * @note if src is empty string and target is not NULL, return a pointer to
+ * target and do nothing
+ * @note if n is 0 and either argument is not NULL, return a pointer to target
+ * and do nothing
  * @note if in_place is false, auto_realloc is ignored
  * @warning if in_place is false, the returned string must be freed by the
  * caller
@@ -202,7 +206,8 @@ char *ez_strcat(char *target, const char *src, const bool in_place, const bool a
  * @warning if in_place is true and auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
-char *ez_strncat(char *target, const char *src, size_t n, const bool in_place, const bool auto_realloc);
+char *ez_strncat(char *target, const char *src, size_t n, const bool in_place,
+                 const bool auto_realloc);
 
 typedef enum ez_strreplace_replace_mode {
 	EZ_STRREPLACE_FIRST = 0,
