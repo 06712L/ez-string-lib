@@ -52,7 +52,7 @@ TEST_F(ERRNO_TEST, tohex_n_zero)
 	EXPECT_EQ(errno, EINVAL);
 }
 
-TEST_F(ERRNO_TEST, tobin_overflow)
+TEST_F(ERRNO_TEST, tohex_overflow)
 {
 	const std::size_t num = 0x6767676767676767;
 	std::unique_ptr<char[], decltype(&free)> str(ez_string::ez_tohex(nullptr, &num, SIZE_MAX, false, true), free);
