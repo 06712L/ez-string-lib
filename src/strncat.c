@@ -19,7 +19,7 @@ char *ez_strncat(char *target, const char *src, size_t n, const bool in_place,
 	if (auto_realloc) {
 		size_t src_len = ez_strlen(src);
 		src_len = src_len > n ? n : src_len;
-		if (target_len > SIZE_MAX - src_len) {
+		if (target_len > SIZE_MAX - src_len - 1) {
 			errno = EOVERFLOW;
 			return NULL;
 		}
