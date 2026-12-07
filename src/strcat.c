@@ -18,7 +18,7 @@ char *ez_strcat(char *target, const char *src, const bool in_place,
 	const size_t target_len = ez_strlen(target);
 	if (auto_realloc) {
 		const size_t src_len = ez_strlen(src);
-		if (target_len > SIZE_MAX - src_len) {
+		if (target_len > SIZE_MAX - src_len - 1) {
 			errno = EOVERFLOW;
 			return NULL;
 		}
