@@ -28,7 +28,7 @@ char *ez_strcat(char *target, const char *src, const bool in_place,
 			errno = ENOMEM;
 			return NULL;
 		}
-		if(!in_place)
+		if (!in_place)
 			ez_strcpy(tmp_ptr, target);
 		target = tmp_ptr;
 	}
