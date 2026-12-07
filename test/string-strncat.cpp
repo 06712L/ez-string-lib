@@ -49,7 +49,7 @@ TEST(strncat, normal)
                 std_test = str1;
                 std_test.append(str2, 0, str2.size() / 2);
             } catch (std::exception &) {
-                FAIL() << "Memory allocation failed";
+                FAIL() << "Memory allocation failed\n";
             }
             EXPECT_STREQ(ez_test.get(), std_test.c_str());
         }

@@ -69,7 +69,7 @@ TEST(tobin, int16_to_bin)
 		std::unique_ptr<char[], decltype(&free)> ez_test(
 			ez_string::ez_tobin(nullptr, &i, INT16_WIDTH, true), free);
 		if (ez_test == nullptr && errno == ENOMEM) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 		std::string std_test(std::format("{:016b}", static_cast<uint16_t>(i)));
 		EXPECT_STREQ(ez_test.get(), std_test.c_str()) << "i: " << i << '\n';
@@ -85,19 +85,19 @@ TEST(tobin, string_to_bin)
 			std::unique_ptr<char[], decltype(&free)> tmp_ptr(
 				ez_string::ez_tobin(nullptr, &c, UINT8_WIDTH, true), free);
 			if (tmp_ptr == nullptr) {
-				FAIL() << "Memory alloc fail\n";
+				FAIL() << "Memory allocation failed\n";
 			}
 			try {
 				ez_test += tmp_ptr.get();
 			} catch (std::exception &) {
-				FAIL() << "Memory alloc fail\n";
+				FAIL() << "Memory allocation failed\n";
 			}
 		}
 		try {
 			ez_test += (std::format("{:08b}", '\0'));
 			ez_test.push_back('\0');
 		} catch (std::exception &) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 		std::string std_test;
 		for (const char c : str) {
@@ -105,14 +105,14 @@ TEST(tobin, string_to_bin)
 				std_test +=
 					std::format("{:08b}", static_cast<unsigned char>(c));
 			} catch (std::exception &) {
-				FAIL() << "Memory alloc fail\n";
+				FAIL() << "Memory allocation failed\n";
 			}
 		}
 		try {
 			std_test += (std::format("{:08b}", '\0'));
 			std_test.push_back('\0');
 		} catch (std::exception &) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 		EXPECT_EQ(ez_test, std_test) << "str: [" << str << "]\n";
 	}

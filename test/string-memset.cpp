@@ -31,7 +31,7 @@ TEST(memset, normal)
 			ez_test.reserve(test_lib::max(c, static_cast<uint16_t>(1)));
 			std_test.reserve(test_lib::max(c, static_cast<uint16_t>(1)));
 		} catch (const std::exception &error) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 		EXPECT_EQ(
 			std::memcmp(

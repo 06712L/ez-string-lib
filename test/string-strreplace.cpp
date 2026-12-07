@@ -57,7 +57,7 @@ TEST(strreplace, disable_in_place_enable_auto_realloc)
 			                         test.replace_str.c_str(),
 			                         test.replace_mode, false, true),
 			&free);
-		EXPECT_NE(errno, ENOMEM) << "Memory alloc fail\n";
+		EXPECT_NE(errno, ENOMEM) << "Memory allocation failed\n";
 
 		EXPECT_STREQ(ez_test.get(), test.answer.c_str())
 		    << "str: [" << test_lib::test_string[index] << "]\n"
@@ -78,7 +78,7 @@ TEST(strreplace, enable_in_place_disable_auto_realloc)
 			(void)ez_string::ez_strreplace(
 				tmp_str.data(), test.target_str.c_str(),
 				test.replace_str.c_str(), test.replace_mode, true, false);
-			EXPECT_NE(errno, ENOMEM) << "Memory alloc fail\n";
+			EXPECT_NE(errno, ENOMEM) << "Memory allocation failed\n";
 			ez_test = tmp_str.c_str();
 		}
 

@@ -21,7 +21,7 @@ TEST(strdup, copy)
 		std::unique_ptr<char[], decltype(&free)> std_test(strdup(str.c_str()),
 		                                                  &free);
 		EXPECT_FALSE(ez_test == nullptr || std_test == nullptr)
-		    << "Memory alloc fail\n";
+		    << "Memory allocation failed\n";
 
 		EXPECT_STREQ(ez_test.get(), std_test.get());
 	}

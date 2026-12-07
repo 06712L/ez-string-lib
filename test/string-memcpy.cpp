@@ -41,7 +41,7 @@ TEST(memcpy, copy_string)
 			ez_test = std::make_unique<char[]>(str_size);
 			std_test = std::make_unique<char[]>(str_size);
 		} catch (const std::exception &) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 
 		EXPECT_EQ(
@@ -68,7 +68,7 @@ TEST(memcpy, copy_uint16_array)
 			ez_test = std::make_unique<uint16_t[]>(arr_size);
 			std_test = std::make_unique<uint16_t[]>(arr_size);
 		} catch (const std::exception &) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 
 		EXPECT_EQ(std::memcmp(ez_string::ez_memcpy(

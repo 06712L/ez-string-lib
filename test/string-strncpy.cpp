@@ -38,7 +38,7 @@ TEST(strncpy, copy_first_to_len_m1)
 			ez_test = std::make_unique<char[]>(str.size());
 			std_test = std::make_unique<char[]>(str.size());
 		} catch (const std::runtime_error &e) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 
 		EXPECT_STREQ(ez_string::ez_strncpy(ez_test.get(), str.c_str(), n),
@@ -63,7 +63,7 @@ TEST(strncpy, copy_first_to_second)
 			ez_test = std::make_unique<char[]>(SIZE);
 			std_test = std::make_unique<char[]>(SIZE);
 		} catch (const std::runtime_error &e) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 
 		EXPECT_STREQ(ez_string::ez_strncpy(ez_test.get(), str.c_str(), N),

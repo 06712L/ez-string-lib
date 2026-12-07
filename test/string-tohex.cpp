@@ -59,7 +59,7 @@ TEST(tohex, int16_to_hex)
 		std::unique_ptr<char[], decltype(&free)> ez_test(
 			ez_string::ez_tohex(nullptr, &i, INT16_WIDTH, false, true), free);
 		if (ez_test == nullptr && errno == ENOMEM) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 		std::string std_test(std::format("{:04x}", static_cast<uint16_t>(i)));
 		EXPECT_STREQ(ez_test.get(), std_test.c_str()) << "i: " << i << '\n';
@@ -76,19 +76,19 @@ TEST(tohex, string_to_hex)
 				ez_string::ez_tohex(nullptr, &c, UINT8_WIDTH, true, true),
 				free);
 			if (tmp_ptr == nullptr) {
-				FAIL() << "Memory alloc fail\n";
+				FAIL() << "Memory allocation failed\n";
 			}
 			try {
 				ez_test += tmp_ptr.get();
 			} catch (std::exception &) {
-				FAIL() << "Memory alloc fail\n";
+				FAIL() << "Memory allocation failed\n";
 			}
 		}
 		try {
 			ez_test += (std::format("{:02x}", '\0'));
 			ez_test.push_back('\0');
 		} catch (std::exception &) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 		std::string std_test;
 		for (const char c : str) {
@@ -96,14 +96,14 @@ TEST(tohex, string_to_hex)
 				std_test +=
 					std::format("{:02X}", static_cast<unsigned char>(c));
 			} catch (std::exception &) {
-				FAIL() << "Memory alloc fail\n";
+				FAIL() << "Memory allocation failed\n";
 			}
 		}
 		try {
 			std_test += (std::format("{:02X}", '\0'));
 			std_test.push_back('\0');
 		} catch (std::exception &) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 		EXPECT_EQ(ez_test, std_test) << "str: [" << str << "]\n";
 	}

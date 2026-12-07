@@ -31,7 +31,7 @@ TEST(strcpy, copy)
 			ez_test = std::make_unique<char[]>(str_size);
 			std_test = std::make_unique<char[]>(str_size);
 		} catch (const std::runtime_error &e) {
-			FAIL() << "Memory alloc fail\n";
+			FAIL() << "Memory allocation failed\n";
 		}
 
 		EXPECT_STREQ(ez_string::ez_strcpy(ez_test.get(), str.c_str()),

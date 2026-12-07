@@ -41,7 +41,7 @@ TEST(strcat, normal)
             try {
                 std_test = str1 + str2;
             } catch (std::exception &) {
-                FAIL() << "Memory allocation failed";
+                FAIL() << "Memory allocation failed\n";
             }
             EXPECT_STREQ(ez_test.get(), std_test.c_str());
         }
