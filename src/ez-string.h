@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1
- * @date 2026-12-6
+ * @date 2026-12-07
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -41,7 +41,7 @@ enum ez_strcmp_error_code {
  *
  * @param str1 first string
  * @param str2 second string
- * @return int the difference between the strings
+ * @return int the difference between the first differing characters
  * @retval 0 the strings are equal
  * @retval 256 (EZ_STRCMP_NULL) either string is NULL; also set errno to EINVAL
  *
@@ -58,7 +58,7 @@ int ez_strcmp(const char *str1, const char *str2);
  * @return char* a pointer to the target
  * @retval NULL either argument is NULL; also set errno to EINVAL
  *
- * @note Always appends a null terminator to the target string
+ * @note Always null-terminates the target string
  *
  * @see ez_memcpy()
  */
@@ -73,8 +73,8 @@ char *ez_strcpy(char *target, const char *str);
  * @return char* a pointer to the target
  * @retval NULL target or str is NULL; also set errno to EINVAL
  *
- * @note if n is 0, do nothing and return a pointer to the target
- * @note appends a null terminator to the target string if n is not 0
+ * @note if n is 0, return target and do nothing
+ * @note if n is not 0, append a null terminator to the target string
  *
  * @see ez_memcpy()
  */
@@ -85,11 +85,13 @@ char *ez_strncpy(char *target, const char *str, size_t n);
  *
  * @param haystack string to search
  * @param needle the target string
- * @return char* the memory address of the substring in haystack
- * @retval NULL not found the substring; errno is unchanged
+ * @return char* the memory address of the first occurrence of the substring in
+ * haystack
+ * @retval NULL substring not found; errno is unchanged
  * @retval NULL either argument is NULL; also set errno to EINVAL
  *
- * @note if needle is an empty string, return the memory address of haystack
+ * @note if needle is an empty string or haystack and needle are the same
+ * pointer, return haystack
  */
 char *ez_strstr(const char *haystack, const char *needle);
 
@@ -109,7 +111,7 @@ char *ez_strstr(const char *haystack, const char *needle);
 char *ez_strchr(const char *s, const char c);
 
 /**
- * @brief locate a character in a string
+ * @brief locate the last occurrence of a character in a string
  *
  * @param s string to search
  * @param c the target character
@@ -129,7 +131,7 @@ char *ez_strrchr(const char *s, const char c);
  * @param str source string
  * @return char* the memory address of the allocated string
  * @retval NULL str is NULL; also set errno to EINVAL
- * @retval NULL allocation failure; also set errno to ENOMEM
+ * @retval NULL memory allocation failed; also set errno to ENOMEM
  * @retval NULL integer overflow; also set errno to EOVERFLOW
  *
  * @see ez_strcpy()
@@ -143,10 +145,10 @@ char *ez_strdup(const char *str);
  * @param n maximum number of characters to copy
  * @return char* the memory address of the allocated string
  * @retval NULL str is NULL; also set errno to EINVAL
- * @retval NULL allocation failure; also set errno to ENOMEM
+ * @retval NULL memory allocation failed; also set errno to ENOMEM
  * @retval NULL integer overflow; also set errno to EOVERFLOW
  *
- * @note appends a null terminator to the target string if n is not 0
+ * @note the allocated string is always null-terminated
  *
  * @see ez_strncpy()
  */
