@@ -1,6 +1,6 @@
+#include "errno-test.hpp"
 #include "ez-string.h"
 #include "test-lib.hpp"
-#include "errno-test.hpp"
 #include "gtest/gtest.h"
 #include <cerrno>
 #include <exception>
@@ -9,41 +9,42 @@
 
 TEST_F(ERRNO_TEST, strcat_all_null)
 {
-    EXPECT_EQ(ez_string::ez_strcat(nullptr, nullptr, true, false), nullptr);
-    EXPECT_EQ(errno, EINVAL);
+	EXPECT_EQ(ez_string::ez_strcat(nullptr, nullptr, true, false), nullptr);
+	EXPECT_EQ(errno, EINVAL);
 }
 
 TEST_F(ERRNO_TEST, strcat_target_null)
 {
-    EXPECT_EQ(ez_string::ez_strcat(nullptr, "ow", true, false), nullptr);
-    EXPECT_EQ(errno, EINVAL);
+	EXPECT_EQ(ez_string::ez_strcat(nullptr, "ow", true, false), nullptr);
+	EXPECT_EQ(errno, EINVAL);
 }
 
 TEST_F(ERRNO_TEST, strcat_src_null)
 {
-    char str[5] = "me";
-    EXPECT_EQ(ez_string::ez_strcat(str, nullptr, true, false), nullptr);
-    EXPECT_EQ(errno, EINVAL);
+	char str[5] = "me";
+	EXPECT_EQ(ez_string::ez_strcat(str, nullptr, true, false), nullptr);
+	EXPECT_EQ(errno, EINVAL);
 }
 
 TEST(strcat, normal)
 {
-    for(const std::string &str1 : test_lib::test_string)
-    {
-        for(const std::string &str2 : test_lib::test_string)
-        {
-            if(str2.empty())
-                continue;
-            errno = 0;
-            std::unique_ptr<char[], decltype(&free)> ez_test(ez_string::ez_strcat((char*)str1.c_str(), str2.c_str(), false, true), free);
-            EXPECT_EQ(errno, 0) << "ez_test failed\n";
-            std::string std_test;
-            try {
-                std_test = str1 + str2;
-            } catch (std::exception &) {
-                FAIL() << "Memory allocation failed\n";
-            }
-            EXPECT_STREQ(ez_test.get(), std_test.c_str());
-        }
-    }
+	for (const std::string &str1 : test_lib::test_string) {
+		for (const std::string &str2 : test_lib::test_string) {
+			if (str2.empty())
+				continue;
+			errno = 0;
+			std::unique_ptr<char[], decltype(&free)> ez_test(
+				ez_string::ez_strcat((char *)str1.c_str(), str2.c_str(), false,
+				                     true),
+				free);
+			EXPECT_EQ(errno, 0) << "ez_test failed\n";
+			std::string std_test;
+			try {
+				std_test = str1 + str2;
+			} catch (std::exception &) {
+				FAIL() << "Memory allocation failed\n";
+			}
+			EXPECT_STREQ(ez_test.get(), std_test.c_str());
+		}
+	}
 }
