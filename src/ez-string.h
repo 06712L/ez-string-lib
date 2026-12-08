@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1
- * @date 2026-12-07
+ * @date 2026-12-08
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -25,10 +25,10 @@ extern "C" {
 // String vvv
 
 /**
- * @brief get string length
+ * @brief get the string length
  *
  * @param str string to measure
- * @return size_t string length
+ * @return size_t the string length
  * @retval (SIZE_MAX - 1) str is NULL; also set errno to EINVAL
  */
 size_t ez_strlen(const char *str);
@@ -69,9 +69,9 @@ char *ez_strcpy(char *target, const char *str);
  *
  * @param target destination buffer
  * @param str source string
- * @param n up to n characters
+ * @param n maximum number of characters to copy
  * @return char* a pointer to the target
- * @retval NULL target or str is NULL; also set errno to EINVAL
+ * @retval NULL either argument is NULL; also set errno to EINVAL
  *
  * @note if n is 0, return target and do nothing
  * @note if n is not 0, append a null terminator to the target string
@@ -158,23 +158,23 @@ char *ez_strndup(const char *str, size_t n);
  * @brief concatenate two strings
  *
  * @param target target string
- * @param src sourse string
+ * @param src source string
  * @param in_place whether to modify the original string or create a new string
  * @param auto_realloc whether to automatically reallocate memory
- * @return char* a pointer of target string if in_place is true
- * @return char* a pointer of the allocated string
+ * @return char* a pointer to the target string if in_place is true
+ * @return char* a pointer to the allocated string if in_place is false
  * @retval NULL either argument is NULL; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
  * @retval NULL integer overflow if auto_realloc is true; also set errno to
  * EOVERFLOW
  *
- * @note if src is empty string and target is not NULL, return a pointer to
- * target and do nothing
+ * @note if src is an empty string and target is not NULL, return target and do
+ * nothing
  * @note if in_place is false, auto_realloc is ignored
  * @warning if in_place is false, the returned string must be freed by the
  * caller
  * @warning if in_place is true and auto_realloc is false, the caller must
- * ensure that str has enough capacity
+ * ensure that target has enough capacity
  * @warning if in_place is true and auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
@@ -182,42 +182,49 @@ char *ez_strcat(char *target, const char *src, const bool in_place,
                 const bool auto_realloc);
 
 /**
- * @brief concatenate two strings
+ * @brief concatenate a limited number of characters from a string
  *
  * @param target target string
- * @param src sourse string
- * @param n maximum number of src characters to concatenate
+ * @param src source string
+ * @param n maximum number of characters to concatenate from src
  * @param in_place whether to modify the original string or create a new string
  * @param auto_realloc whether to automatically reallocate memory
- * @return char* a pointer of target string if in_place is true
- * @return char* a pointer of the allocated string
+ * @return char* a pointer to the target string if in_place is true
+ * @return char* a pointer to the allocated string if in_place is false
  * @retval NULL either argument is NULL; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
  * @retval NULL integer overflow if auto_realloc is true; also set errno to
  * EOVERFLOW
  *
- * @note if src is empty string and target is not NULL, return a pointer to
- * target and do nothing
- * @note if n is 0 and either argument is not NULL, return a pointer to target
- * and do nothing
+ * @note if src is an empty string and target is not NULL, return target and do
+ * nothing
+ * @note if n is 0 and neither argument is NULL, return target and do nothing
  * @note if in_place is false, auto_realloc is ignored
  * @warning if in_place is false, the returned string must be freed by the
  * caller
  * @warning if in_place is true and auto_realloc is false, the caller must
- * ensure that str has enough capacity
+ * ensure that target has enough capacity
  * @warning if in_place is true and auto_realloc is true, the function does not
  * update the caller's pointer; the caller must use the returned pointer
  */
 char *ez_strncat(char *target, const char *src, size_t n, const bool in_place,
                  const bool auto_realloc);
 
+/**
+ * @brief specifies which occurrences to replace
+ *
+ * @enum ez_strreplace_replace_mode
+ * @var EZ_STRREPLACE_FIRST replace the first occurrence
+ * @var EZ_STRREPLACE_LAST replace the last occurrence
+ * @var EZ_STRREPLACE_ALL replace all occurrences
+ */
 typedef enum ez_strreplace_replace_mode {
 	EZ_STRREPLACE_FIRST = 0,
 	EZ_STRREPLACE_LAST = 1,
 	EZ_STRREPLACE_ALL = 2,
 } ez_strreplace_replace_mode;
 /**
- * @brief replace a target string with a replacement string in a string
+ * @brief replace occurrences of a target string with a replacement string
  *
  * @param str source string
  * @param target_str the target string
@@ -227,11 +234,10 @@ typedef enum ez_strreplace_replace_mode {
  * @param auto_realloc whether to automatically reallocate memory
  * @return char* the resulting string
  * @retval NULL the target string was not found; errno is unchanged
- * @retval NULL an argument is invalid or target_str is an empty string; also
- * set errno to EINVAL
+ * @retval NULL an argument is NULL or invalid, or target_str is an empty
+ * string; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
- * @retval NULL integer overflow if auto_realloc is true; also set errno to
- * EOVERFLOW
+ * @retval NULL integer overflow; also set errno to EOVERFLOW
  *
  * @note if in_place is false, auto_realloc is ignored
  * @note the function always allocates memory, so the caller must always handle
@@ -239,9 +245,9 @@ typedef enum ez_strreplace_replace_mode {
  * @note if in_place is true, the function copies the resulting string to the
  * source string and then frees the resulting string
  * @note if str is an empty string and all other arguments are valid, the
- * results is considered not found rather than invalid argument
- * @note if replace_str is an empty string, the function treat it as a deletion
- * operation
+ * result is considered not found rather than an invalid argument
+ * @note if replace_str is an empty string, the function treats it as a
+ * deletion operation
  * @warning if in_place is false, the returned string must be freed by the
  * caller
  * @warning if in_place is true and auto_realloc is false, the caller must
@@ -261,9 +267,9 @@ char *ez_strreplace(char *str, const char *target_str, const char *replace_str,
  * @brief convert an uppercase ASCII character to lowercase
  *
  * @param c source character
- * @return char converted character
+ * @return char the converted character
  *
- * @note if c is not an ASCII uppercase, return source character
+ * @note if c is not an ASCII uppercase character, return the source character
  */
 char ez_tolower(const char c);
 
@@ -271,9 +277,9 @@ char ez_tolower(const char c);
  * @brief convert a lowercase ASCII character to uppercase
  *
  * @param c source character
- * @return char converted character
+ * @return char the converted character
  *
- * @note if c is not an ASCII lowercase, return source character
+ * @note if c is not an ASCII lowercase character, return the source character
  */
 char ez_toupper(const char c);
 
@@ -281,8 +287,8 @@ char ez_toupper(const char c);
  * @brief check whether an ASCII character is lowercase
  *
  * @param c source character
- * @return true is lowercase
- * @return false is uppercase or not letter
+ * @return true if c is lowercase
+ * @return false if c is uppercase or not a letter
  */
 bool ez_islower(const char c);
 
@@ -290,8 +296,8 @@ bool ez_islower(const char c);
  * @brief check whether an ASCII character is uppercase
  *
  * @param c source character
- * @return true is uppercase
- * @return false is lowercase or not letter
+ * @return true if c is uppercase
+ * @return false if c is lowercase or not a letter
  */
 bool ez_isupper(const char c);
 
@@ -302,16 +308,17 @@ bool ez_isupper(const char c);
  * @param src source memory
  * @param width src bit width
  * @param auto_realloc whether to automatically reallocate memory
- * @return char* a pointer to target string
- * @retval NULL either argument is NULL or width is 0; also set errno to EINVAL
+ * @return char* a pointer to the target string
+ * @retval NULL src is NULL, width is 0, or target is NULL and auto_realloc
+ * is false; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
  * @retval NULL integer overflow if auto_realloc is true; also set errno to
  * EOVERFLOW
  *
- * @note if target is NULL but auto_realloc is true, allocate a new memory
- * @note output example(char 'A'): "01000001\0"
- * @warning if auto_realloc is true, the function does not
- * update the caller's pointer; the caller must use the returned pointer
+ * @note if target is NULL but auto_realloc is true, allocate new memory
+ * @note output example (char 'A'): "01000001\0"
+ * @warning if auto_realloc is true, the function does not update the caller's
+ * pointer; the caller must use the returned pointer
  */
 char *ez_tobin(char *target, const void *src, const size_t width,
                const bool auto_realloc);
@@ -322,16 +329,17 @@ char *ez_tobin(char *target, const void *src, const size_t width,
  * @param target target string
  * @param src source memory
  * @param width src bit width
- * @param upper use uppercase
+ * @param upper whether to use uppercase
  * @param auto_realloc whether to automatically reallocate memory
- * @return char* a pointer to target string
- * @retval NULL either argument is NULL or width is 0; also set errno to EINVAL
+ * @return char* a pointer to the target string
+ * @retval NULL src is NULL, width is 0, or target is NULL and auto_realloc
+ * is false; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
  *
- * @note if target is NULL but auto_realloc is true, allocate a new memory
- * @note output example(char 'A'): "41\0"
- * @warning if auto_realloc is true, the function does not
- * update the caller's pointer; the caller must use the returned pointer
+ * @note if target is NULL but auto_realloc is true, allocate new memory
+ * @note output example (char 'A'): "41\0"
+ * @warning if auto_realloc is true, the function does not update the caller's
+ * pointer; the caller must use the returned pointer
  */
 char *ez_tohex(char *target, const void *src, const size_t width,
                const bool upper, const bool auto_realloc);
@@ -344,15 +352,18 @@ enum ez_memcmp_error_code {
 /**
  * @brief compare two memory areas
  *
- * @param mem1 first memory
- * @param mem2 second memory
- * @param n comparison amount
- * @return int the difference between the memory
- * @retval 0 the memorys are equal
- * @retval 0 n is 0, whether or not either memory is NULL; errno is unchanged
- * @retval 256 (EZ_MEMCMP_NULL) either memory is NULL; also set errno to EINVAL
+ * @param mem1 first memory area
+ * @param mem2 second memory area
+ * @param n number of bytes to compare
+ * @return int the difference between the first differing bytes
+ * @retval 0 the memory areas are equal
+ * @retval 0 n is 0, whether or not either memory area is NULL; errno is
+ * unchanged
+ * @retval 256 (EZ_MEMCMP_NULL) either memory area is NULL; also set errno to
+ * EINVAL
  *
- * @note the function don't check null character, so ensure n is trustworthy
+ * @note the function does not check for a null character, so ensure n is
+ * trustworthy
  *
  * @see ez_strcmp()
  * @see EZ_MEMCMP_NULL
@@ -360,15 +371,15 @@ enum ez_memcmp_error_code {
 int ez_memcmp(const void *mem1, const void *mem2, size_t n);
 
 /**
- * @brief fill memory with a character
+ * @brief fill a memory area with a character
  *
  * @param s target memory
  * @param c fill character
- * @param n filling amount
+ * @param n number of bytes to fill
  * @return void* a pointer to s
  * @retval NULL s is NULL; also set errno to EINVAL
  *
- * @note if n is 0, return a pointer to s and do nothing
+ * @note if n is 0, return s and do nothing
  */
 void *ez_memset(void *s, const char c, size_t n);
 
@@ -381,7 +392,7 @@ void *ez_memset(void *s, const char c, size_t n);
  * @return void* a pointer to target
  * @retval NULL either argument is NULL; also set errno to EINVAL
  *
- * @note if n is 0, return a pointer to target and do nothing
+ * @note if n is 0, return target and do nothing
  *
  * @see ez_strcpy()
  * @see ez_strncpy()
@@ -394,21 +405,21 @@ void *ez_memcpy(void *target, const void *src, size_t n);
  * @param s memory to search
  * @param c the target character
  * @param n number of bytes to search
- * @return char* the memory address of the first occurrence of the character in
- * the memory
+ * @return void* the memory address of the first occurrence of the character in
+ * the memory area
  * @retval NULL character not found; errno is unchanged
  * @retval NULL s is NULL or n is 0; also set errno to EINVAL
  */
 void *ez_memchr(const void *s, const char c, size_t n);
 
 /**
- * @brief locate a character in a memory area
+ * @brief locate the last occurrence of a character in a memory area
  *
  * @param s memory to search
  * @param c the target character
  * @param n number of bytes to search
- * @return char* the memory address of the last occurrence of the character in
- * the memory
+ * @return void* the memory address of the last occurrence of the character in
+ * the memory area
  * @retval NULL character not found; errno is unchanged
  * @retval NULL s is NULL or n is 0; also set errno to EINVAL
  */
