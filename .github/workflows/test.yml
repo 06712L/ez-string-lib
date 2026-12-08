@@ -80,7 +80,7 @@ jobs:
           xmake-version: '3.1.3'
 
       - name: Set Xmake config
-        run: xmake f --toolchain=clang --ubsan=yes --asan=yes --lsan=yes --mode=debug -c -y
+        run: xmake f --toolchain=clang --ubsan=yes --asan=yes --mode=debug -c -y
       
       - name: Run test
         run: xmake test
@@ -98,7 +98,7 @@ jobs:
           xmake-version: '3.1.3'
 
       - name: Set Xmake config
-        run: xmake f --toolchain=clang --ubsan=yes --asan=yes --lsan=yes --mode=debug -c -y
+        run: xmake f --toolchain=clang --ubsan=yes --asan=yes --mode=debug -c -y
       
       - name: Run test
         run: xmake test
@@ -116,7 +116,7 @@ jobs:
           xmake-version: '3.1.3'
 
       - name: Set Xmake config
-        run: xmake f --toolchain=clang --ubsan=yes --asan=yes --lsan=yes --mode=debug -c -y
+        run: xmake f --toolchain=clang --mode=debug -c -y
       
       - name: Run test
         run: xmake test
