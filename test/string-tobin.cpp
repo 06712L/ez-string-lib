@@ -83,7 +83,8 @@ TEST(tobin, string_to_bin)
 		std::string ez_test;
 		for (const char c : str) {
 			std::unique_ptr<char[], decltype(&free)> tmp_ptr(
-				ez_string::ez_tobin(nullptr, &c, sizeof(uint8_t) * 8, true), free);
+				ez_string::ez_tobin(nullptr, &c, sizeof(uint8_t) * 8, true),
+				free);
 			if (tmp_ptr == nullptr) {
 				FAIL() << "Memory allocation failed\n";
 			}
