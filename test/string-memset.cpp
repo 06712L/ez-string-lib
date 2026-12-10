@@ -28,8 +28,8 @@ TEST(memset, normal)
 		std::vector<char> ez_test;
 		std::vector<char> std_test;
 		try {
-			ez_test.reserve(test_lib::max(c, static_cast<uint16_t>(1)));
-			std_test.reserve(test_lib::max(c, static_cast<uint16_t>(1)));
+			ez_test.resize(test_lib::max(c, static_cast<uint16_t>(1)));
+			std_test.resize(test_lib::max(c, static_cast<uint16_t>(1)));
 		} catch (const std::exception &error) {
 			FAIL() << "Memory allocation failed\n";
 		}
