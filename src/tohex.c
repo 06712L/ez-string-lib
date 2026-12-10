@@ -12,9 +12,9 @@ static char ctohex(unsigned char c)
 	if (c & 0xF0)
 		c >>= 4;
 	if (c < 10)
-		return '0' + c;
+		return (char)('0' + c);
 	else
-		return 'a' + (c - 10);
+		return (char)('a' + (c - 10));
 }
 
 char *ez_tohex(char *target, const void *src, const size_t width,
