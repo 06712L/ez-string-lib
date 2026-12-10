@@ -48,3 +48,7 @@ Locale environment variable optimization is not supported yet :)
 - `xmake clean` removes build artifacts
 - `xmake clean --all` removes everything, including build settings and artifacts
 - [More Xmake usage](https://xmake.io/guide/quick-start.html)
+
+# Latest Release
+
+- [Click here for the latest release!](https://github.com/06712L/ez-string-lib/releases/latest)

@@ -48,3 +48,7 @@ Ez String Lib 是一個為了練習及提供一些方便而誕生的函數庫
 - `xmake clean` 清除編譯產物
 - `xmake clean --all` 清除所有，如編譯設定及編譯產物等等
 - [更多Xmake使用方法](https://xmake.io/guide/quick-start.html)
+
+# 最新發行版
+
+- [點我前往最新發行版!](https://github.com/06712L/ez-string-lib/releases/latest)
