@@ -67,7 +67,7 @@ TEST(tobin, int16_to_bin)
 	for (int16_t i(INT16_MIN); i < INT16_MAX; i++) {
 		errno = 0;
 		std::unique_ptr<char[], decltype(&free)> ez_test(
-			ez_string::ez_tobin(nullptr, &i, INT16_WIDTH, true), free);
+			ez_string::ez_tobin(nullptr, &i, sizeof(int16_t) * 8, true), free);
 		if (ez_test == nullptr && errno == ENOMEM) {
 			FAIL() << "Memory allocation failed\n";
 		}
@@ -83,7 +83,7 @@ TEST(tobin, string_to_bin)
 		std::string ez_test;
 		for (const char c : str) {
 			std::unique_ptr<char[], decltype(&free)> tmp_ptr(
-				ez_string::ez_tobin(nullptr, &c, UINT8_WIDTH, true), free);
+				ez_string::ez_tobin(nullptr, &c, sizeof(uint8_t) * 8, true), free);
 			if (tmp_ptr == nullptr) {
 				FAIL() << "Memory allocation failed\n";
 			}
