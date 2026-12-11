@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use errno::{Errno, set_errno};
 
 const size_max_m1: usize = usize::MAX - 1;

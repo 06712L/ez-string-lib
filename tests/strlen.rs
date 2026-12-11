@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use errno::{errno, Errno};
 use ez_string_lib::include::ez_strlen;
 use libc::strlen;
