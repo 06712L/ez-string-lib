@@ -4,4 +4,5 @@
 
 // Include modules
 mod strlen;
+mod strcmp;
 pub mod include;
