@@ -1,6 +1,5 @@
-# Xmake cache
-.xmake/
-build/
+# Cargo cache
+target/
 
 # VS code
 .vscode/
