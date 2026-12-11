@@ -29,3 +29,37 @@ pub const test_str: [&CStr; 26] = [
 	c"OH NO NO NO",
 	c"I can't fix you",
 ];
+
+#[macro_export]
+macro_rules! max {
+	($a: expr, $b: expr) => {
+		if ($a) > ($b) { $a } else { $b }
+	};
+}
+
+#[macro_export]
+macro_rules! min {
+	($a: expr, $b: expr) => {
+		if ($a) < ($b) { $a } else { $b }
+	};
+}
+
+#[macro_export]
+macro_rules! sign {
+	($x: expr) => {
+		if ($x) > 0 { 1 } else if ($x) < 0 { -1 } else { 0 }
+	};
+}
+
+#[macro_export]
+macro_rules! test_errno {
+	($fn_name: ident, $function: expr, $retval: expr, $errno: expr) => {
+		#[test]
+		fn $fn_name() {
+			use errno::{errno, Errno, set_errno};
+			set_errno(errno::Errno(0));
+			assert_eq!(unsafe { $function }, $retval);
+			assert_eq!(errno(), Errno($errno));
+		}
+	};
+}
