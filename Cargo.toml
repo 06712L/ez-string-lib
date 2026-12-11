@@ -1,0 +1,10 @@
+[package]
+name = "ez-string-lib"
+version = "0.0.1"
+edition = "2024"
+license-file = "LICENSE"
+license =  "MIT"
+
+[lib]
+name = "ez-string-lib"
+crate-type = ["cdylib", "staticlib"]

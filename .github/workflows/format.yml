@@ -4,56 +4,12 @@ permissions:
     contents: write
 
 jobs:
-  format:
-    if: github.actor != 'github-actions[bot]'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Xmake repository
-        uses: xmake-io/github-action-setup-xmake@v1
-        with:
-          xmake-version: '3.1.3'
-
-      - name: Install format-plugin
-        run: xmake addon --yes --install format-plugin
-
-      - name: Install clang-format
-        run: |
-          wget https://apt.llvm.org/llvm.sh
-          chmod +x llvm.sh
-          sudo ./llvm.sh 23
-          sudo apt-get update && sudo apt-get install -y clang-format-23
-          sudo ln -sf "$(which clang-format-23)" /usr/bin/clang-format
-          rm -f llvm.sh
-
-      - name: Start Format
-        run: xmake format -a
-
-      - name: Commit changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          git add .
-
-          if ! git diff --staged --quiet; then
-            git commit -m "style: auto format [skip ci]"
-            git push
-          fi
-
   add-SPDX-identifier:
-    needs: format
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-
-      - name: Pull
-        run: git pull --rebase
 
       - name: Check and add SPDX identifier
         run: |
