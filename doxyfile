@@ -358,7 +358,7 @@ WARN_LOGFILE           =
 #---------------------------------------------------------------------------
 
 
-INPUT                  = ./src
+INPUT                  = ./include
 
 
 INPUT_ENCODING         = UTF-8
