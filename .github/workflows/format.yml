@@ -14,10 +14,9 @@ jobs:
       - name: Check and add SPDX identifier
         run: |
           find src test -type f \( \
-              -name '*.c' -o \
+              -name '*.rs' -o \
               -name '*.h' -o \
-              -name '*.cpp' -o \
-              -name '*.hpp' \
+              -name '*.hpp' -o \
           \) -exec sh -c '
               for file do
                   if ! grep -q "SPDX-License-Identifier: MIT" "$file"; then
