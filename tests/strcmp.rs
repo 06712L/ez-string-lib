@@ -1,18 +1,28 @@
-use ez_string_lib::include::{ez_strcmp, ez_strcmp_error_code_EZ_STRCMP_NULL};
-use libc::{strcmp, EINVAL};
-use std::{cmp::Ordering, ptr::null};
-use std::os::raw::c_int;
 use errno::{Errno, errno, set_errno};
+use ez_string_lib::include::{ez_strcmp, ez_strcmp_error_code_EZ_STRCMP_NULL};
+use libc::{EINVAL, strcmp};
+use std::os::raw::c_int;
+use std::{cmp::Ordering, ptr::null};
 mod test_lib;
 use test_lib::test_str;
 
-const ESN:c_int = ez_strcmp_error_code_EZ_STRCMP_NULL as c_int;
+const ESN: c_int = ez_strcmp_error_code_EZ_STRCMP_NULL as c_int;
 
 test_errno!(all_null, ez_strcmp(null(), null()), ESN as c_int, EINVAL);
 
-test_errno!(str1_null, ez_strcmp(test_str[0].as_ptr(), null()), ESN, EINVAL);
+test_errno!(
+    str1_null,
+    ez_strcmp(test_str[0].as_ptr(), null()),
+    ESN,
+    EINVAL
+);
 
-test_errno!(str2_null, ez_strcmp(null(), test_str[0].as_ptr()), ESN, EINVAL);
+test_errno!(
+    str2_null,
+    ez_strcmp(null(), test_str[0].as_ptr()),
+    ESN,
+    EINVAL
+);
 
 #[test]
 fn str_eq() {

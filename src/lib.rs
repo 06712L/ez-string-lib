@@ -3,6 +3,6 @@
 #![allow(non_upper_case_globals)]
 
 // Include modules
-mod strlen;
-mod strcmp;
 pub mod include;
+mod strcmp;
+mod strlen;

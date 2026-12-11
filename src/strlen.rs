@@ -22,7 +22,7 @@ pub extern "C" fn ez_strlen(str_: *const ::std::os::raw::c_char) -> usize {
             }
         }
         unsafe {
-        ptr = ptr.add(1);
+            ptr = ptr.add(1);
         }
     }
     len

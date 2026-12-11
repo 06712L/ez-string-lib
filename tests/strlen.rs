@@ -1,10 +1,15 @@
 // SPDX-License-Identifier: MIT
-use ez_string_lib::include::ez_strlen;
-use libc::{strlen, EINVAL};
 use errno::{Errno, errno, set_errno};
+use ez_string_lib::include::ez_strlen;
+use libc::{EINVAL, strlen};
 mod test_lib;
 
-test_errno!(str_null, ez_strlen(std::ptr::null()), usize::MAX - 1, EINVAL);
+test_errno!(
+    str_null,
+    ez_strlen(std::ptr::null()),
+    usize::MAX - 1,
+    EINVAL
+);
 
 #[test]
 fn str_len() {
