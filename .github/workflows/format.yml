@@ -42,6 +42,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      - name: Pull origin
+        run: |
+          git fetch origin
+          git reset --hard "origin/${GITHUB_REF_NAME}"
+
       - name: Check and add SPDX identifier
         run: |
           find include src tests -type f \( \
