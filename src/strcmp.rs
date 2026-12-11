@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use crate::include::ez_strcmp_error_code_EZ_STRCMP_NULL as ESN;
 use ::std::os::raw::{c_char, c_int};
 use errno::{Errno, set_errno};
