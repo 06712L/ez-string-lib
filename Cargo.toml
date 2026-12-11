@@ -6,5 +6,4 @@ license-file = "LICENSE"
 license =  "MIT"
 
 [lib]
-name = "ez-string-lib"
 crate-type = ["cdylib", "staticlib"]
