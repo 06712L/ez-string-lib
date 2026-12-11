@@ -13,7 +13,7 @@ jobs:
 
       - name: Check and add SPDX identifier
         run: |
-          find src test -type f \( \
+          find include src tests -type f \( \
               -name '*.rs' -o \
               -name '*.h' -o \
               -name '*.hpp' \
