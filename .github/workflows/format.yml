@@ -16,7 +16,7 @@ jobs:
           find src test -type f \( \
               -name '*.rs' -o \
               -name '*.h' -o \
-              -name '*.hpp' -o \
+              -name '*.hpp' \
           \) -exec sh -c '
               for file do
                   if ! grep -q "SPDX-License-Identifier: MIT" "$file"; then
