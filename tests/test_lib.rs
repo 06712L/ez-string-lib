@@ -68,4 +68,13 @@ macro_rules! test_errno {
             assert_eq!(errno(), Errno($errno));
         }
     };
+    ($fn_name: ident, $function: expr, $retval: expr, $($test_msg: tt)+, $errno: expr, $($errno_msg: tt)+) => {
+        #[test]
+        fn $fn_name() {
+            use errno::{Errno, errno, set_errno};
+            set_errno(errno::Errno(0));
+            assert_eq!(unsafe { $function }, $retval, $test_msg);
+            assert_eq!(errno(), Errno($errno), $errno_msg);
+        }
+    };
 }

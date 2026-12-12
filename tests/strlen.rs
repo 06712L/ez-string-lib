@@ -16,8 +16,8 @@ fn str_len() {
     for str_ in test_lib::test_str {
         set_errno(Errno(0));
         let ez_test = unsafe { ez_strlen(str_.as_ptr() as *const i8) };
-        assert_eq!(errno(), Errno(0));
+        assert_eq!(errno(), Errno(0), "string may be NULL");
         let std_test = unsafe { strlen(str_.as_ptr()) };
-        assert_eq!(ez_test, std_test);
+        assert_eq!(ez_test, std_test, "ez_test: {ez_test}\nstd_test: {std_test}");
     }
 }
