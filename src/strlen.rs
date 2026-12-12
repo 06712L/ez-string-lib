@@ -9,13 +9,13 @@ pub extern "C" fn ez_strlen(str_: *const ::std::os::raw::c_char) -> usize {
         set_errno(Errno(libc::EINVAL));
         return size_max_m1;
     }
-    let mut ptr: *const u8 = str_.cast();
-    let mut len: usize = 0;
-    while unsafe { *ptr } != '\0' as u8 {
-        len += 1;
-        unsafe {
+    unsafe {
+        let mut ptr: *const u8 = str_.cast();
+        let mut len: usize = 0;
+        while ptr.read()  != '\0' as u8 {
+            len += 1;
             ptr = ptr.add(1);
         }
+        len
     }
-    len
 }
