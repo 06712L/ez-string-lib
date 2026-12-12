@@ -12,7 +12,7 @@ pub extern "C" fn ez_strlen(str_: *const ::std::os::raw::c_char) -> usize {
     unsafe {
         let mut ptr: *const u8 = str_.cast();
         let mut len: usize = 0;
-        while ptr.read()  != '\0' as u8 {
+        while ptr.read() != '\0' as u8 {
             len += 1;
             ptr = ptr.add(1);
         }

@@ -1,6 +1,6 @@
-use ::std::os::raw::c_char;
 use ::errno::{Errno, set_errno};
 use ::libc::EINVAL;
+use ::std::os::raw::c_char;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_strcpy(target: *mut c_char, str_: *const c_char) -> *mut c_char {
