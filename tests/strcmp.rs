@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
-use errno::{Errno, errno, set_errno};
-use ez_string_lib::include::{ez_strcmp, ez_strcmp_error_code_EZ_STRCMP_NULL};
-use libc::{EINVAL, strcmp};
-use std::os::raw::c_int;
-use std::{cmp::Ordering, ptr::null};
+use ::errno::{Errno, errno, set_errno};
+use ::ez_string_lib::include::{ez_strcmp, ez_strcmp_error_code_EZ_STRCMP_NULL};
+use ::libc::{EINVAL, strcmp};
+use ::std::os::raw::c_int;
+use ::std::ptr::null;
 mod test_lib;
 use test_lib::test_str;
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-use errno::{Errno, errno, set_errno};
-use ez_string_lib::include::ez_strlen;
-use libc::{EINVAL, strlen};
+use ::errno::{Errno, errno, set_errno};
+use ::ez_string_lib::include::ez_strlen;
+use ::libc::{EINVAL, strlen};
 mod test_lib;
 
 test_errno!(
