@@ -6,3 +6,4 @@
 pub mod include;
 mod strcmp;
 mod strlen;
+mod strcpy;
