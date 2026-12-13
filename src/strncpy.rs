@@ -1,7 +1,7 @@
-use ::std::{ptr::null_mut, ffi::c_char};
-use ::errno::{set_errno, Errno};
-use ::libc::EINVAL;
 use crate::include::ez_strlen;
+use ::errno::{Errno, set_errno};
+use ::libc::EINVAL;
+use ::std::{ffi::c_char, ptr::null_mut};
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_strncpy(target: *mut c_char, str_: *const c_char, n: usize) -> *mut c_char {
@@ -13,13 +13,8 @@ pub extern "C" fn ez_strncpy(target: *mut c_char, str_: *const c_char, n: usize)
         return target;
     }
     let n = {
-        let str_len = unsafe { ez_strlen(str_) };        
-        if str_len < n  {
-            str_len
-        }
-        else {
-            n
-        }
+        let str_len = unsafe { ez_strlen(str_) };
+        if str_len < n { str_len } else { n }
     };
     {
         unsafe {

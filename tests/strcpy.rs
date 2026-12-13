@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 use ::libc::{EINVAL, strcpy, strlen};
-use ::std::{ptr::{null, null_mut}, ffi::{CStr, c_char}};
+use ::std::{
+    ffi::{CStr, c_char},
+    ptr::{null, null_mut},
+};
 use ez_string_lib::include::ez_strcpy;
 mod test_lib;
 use test_lib::test_str;
@@ -32,7 +35,9 @@ fn str_cpy() {
             "str or ez_test may be NULL"
         );
         let mut std_test: Box<[c_char]> = vec![0; size].into_boxed_slice();
-        unsafe { strcpy(std_test.as_mut_ptr(), str_.as_ptr()); }
+        unsafe {
+            strcpy(std_test.as_mut_ptr(), str_.as_ptr());
+        }
         assert!(
             std_test.eq(&ez_test),
             "str: {:?}\nez_test: {:?}\nstd_test{:?}",

@@ -1,18 +1,54 @@
+use ::libc::{EINVAL, strlen, strncpy};
+use ::std::{
+    ffi::{CStr, c_char},
+    ptr::{null, null_mut},
+};
 use ez_string_lib::include::ez_strncpy;
-use ::libc::{EINVAL, strncpy, strlen};
-use ::std::{ffi::{c_char, CStr}, ptr::{null, null_mut}};
 mod test_lib;
 use test_lib::test_str;
 
-test_errno!(all_null, ez_strncpy(null_mut(), null(), 67), null_mut(), EINVAL);
+test_errno!(
+    all_null,
+    ez_strncpy(null_mut(), null(), 67),
+    null_mut(),
+    EINVAL
+);
 
-test_errno!(target_null, ez_strncpy(null_mut(), b"Patience".as_ptr().cast(), 8), null_mut(), EINVAL);
+test_errno!(
+    target_null,
+    ez_strncpy(null_mut(), b"Patience".as_ptr().cast(), 8),
+    null_mut(),
+    EINVAL
+);
 
-test_errno!(str_null, ez_strncpy(test_str[0].as_ptr().cast_mut(), null(), 2), null_mut(), EINVAL);
+test_errno!(
+    str_null,
+    ez_strncpy(test_str[0].as_ptr().cast_mut(), null(), 2),
+    null_mut(),
+    EINVAL
+);
 
-test_errno!(n_zero, ez_strncpy(test_str[0].as_ptr().cast_mut(), test_str[1].as_ptr().cast(), 0), test_str[0].as_ptr().cast_mut(), 0);
+test_errno!(
+    n_zero,
+    ez_strncpy(
+        test_str[0].as_ptr().cast_mut(),
+        test_str[1].as_ptr().cast(),
+        0
+    ),
+    test_str[0].as_ptr().cast_mut(),
+    0
+);
 
-test_errno!(target_eq_str, ez_strncpy(test_str[0].as_ptr().cast_mut(), test_str[1].as_ptr().cast(), 0), test_str[0].as_ptr().cast_mut(), 0);
+test_errno!(
+    target_eq_str,
+    ez_strncpy(
+        test_str[0].as_ptr().cast_mut(),
+        test_str[1].as_ptr().cast(),
+        0
+    ),
+    test_str[0].as_ptr().cast_mut(),
+    0
+);
 
 #[test]
 fn str_all_copy() {
@@ -20,10 +56,22 @@ fn str_all_copy() {
         let len = unsafe { strlen(str_.as_ptr()) };
         let size = len + 1;
         let mut ez_test: Box<[c_char]> = vec![0; size].into_boxed_slice();
-        assert_ne!(unsafe {ez_strncpy(ez_test.as_mut_ptr(), str_.as_ptr(), len)}, null_mut(), "str or ez_test may be NULL");
+        assert_ne!(
+            unsafe { ez_strncpy(ez_test.as_mut_ptr(), str_.as_ptr(), len) },
+            null_mut(),
+            "str or ez_test may be NULL"
+        );
         let mut std_test: Box<[c_char]> = vec![0; size].into_boxed_slice();
-        unsafe {strncpy(std_test.as_mut_ptr(), str_.as_ptr(), len);}
-        assert!(std_test.eq(&ez_test), "str: {:?}\nez_test: {:?}\nstd_test{:?}", str_, unsafe { CStr::from_ptr(ez_test.as_ptr()) }, unsafe { CStr::from_ptr(std_test.as_ptr()) });
+        unsafe {
+            strncpy(std_test.as_mut_ptr(), str_.as_ptr(), len);
+        }
+        assert!(
+            std_test.eq(&ez_test),
+            "str: {:?}\nez_test: {:?}\nstd_test{:?}",
+            str_,
+            unsafe { CStr::from_ptr(ez_test.as_ptr()) },
+            unsafe { CStr::from_ptr(std_test.as_ptr()) }
+        );
     }
 }
 
@@ -33,9 +81,21 @@ fn str_half_copy() {
         let len = unsafe { strlen(str_.as_ptr()) } / 2;
         let size = len + 1;
         let mut ez_test: Box<[c_char]> = vec![0; size].into_boxed_slice();
-        assert_ne!(unsafe {ez_strncpy(ez_test.as_mut_ptr(), str_.as_ptr(), len)}, null_mut(), "str or ez_test may be NULL");
+        assert_ne!(
+            unsafe { ez_strncpy(ez_test.as_mut_ptr(), str_.as_ptr(), len) },
+            null_mut(),
+            "str or ez_test may be NULL"
+        );
         let mut std_test: Box<[c_char]> = vec![0; size].into_boxed_slice();
-        unsafe {strncpy(std_test.as_mut_ptr(), str_.as_ptr(), len);}
-        assert!(std_test.eq(&ez_test), "str: {:?}\nez_test: {:?}\nstd_test{:?}", str_, unsafe { CStr::from_ptr(ez_test.as_ptr()) }, unsafe { CStr::from_ptr(std_test.as_ptr()) });
+        unsafe {
+            strncpy(std_test.as_mut_ptr(), str_.as_ptr(), len);
+        }
+        assert!(
+            std_test.eq(&ez_test),
+            "str: {:?}\nez_test: {:?}\nstd_test{:?}",
+            str_,
+            unsafe { CStr::from_ptr(ez_test.as_ptr()) },
+            unsafe { CStr::from_ptr(std_test.as_ptr()) }
+        );
     }
 }

@@ -5,5 +5,7 @@ fn main() {
         .generate()
         .expect("Unable to generate bindings");
 
-    bindgen.write_to_file("src/include.rs").expect("Failed to write bindings");
+    bindgen
+        .write_to_file("src/include.rs")
+        .expect("Failed to write bindings");
 }
