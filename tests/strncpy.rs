@@ -44,7 +44,7 @@ test_errno!(
     target_eq_str,
     ez_strncpy(
         test_str[0].as_ptr().cast_mut(),
-        test_str[1].as_ptr().cast(),
+        test_str[0].as_ptr().cast(),
         0
     ),
     test_str[0].as_ptr().cast_mut(),
