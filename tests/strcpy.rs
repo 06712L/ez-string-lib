@@ -16,7 +16,7 @@ test_errno!(
 
 test_errno!(
     str_null,
-    ez_strcpy(test_str[0].as_ptr() as *mut c_char, null()),
+    ez_strcpy(test_str[0].as_ptr().cast_mut(), null()),
     null_mut(),
     EINVAL
 );
