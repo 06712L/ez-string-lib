@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use ::libc::{EINVAL, strlen, strncpy};
 use ::std::{
     ffi::{CStr, c_char},
