@@ -7,3 +7,4 @@ pub mod include;
 mod strcmp;
 mod strcpy;
 mod strlen;
+mod strncpy;

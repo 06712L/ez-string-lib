@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 use ::errno::{Errno, set_errno};
-use ::std::os::raw::c_char;
+use ::std::ffi::c_char;
 
 const size_max_m1: usize = usize::MAX - 1;
 

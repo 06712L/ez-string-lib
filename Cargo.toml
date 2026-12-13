@@ -10,3 +10,6 @@ crate-type = ["cdylib", "staticlib", "rlib"]
 [dependencies]
 errno = "0.3.15"
 libc = "0.2.191"
+
+[build-dependencies]
+bindgen = "0.73.2"
