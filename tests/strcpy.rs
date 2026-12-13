@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 use ::libc::{EINVAL, strcpy, strlen};
-use ::std::ffi::CStr;
-use ::std::ffi::c_char;
-use ::std::ptr::{null, null_mut};
+use ::std::ffi::{ptr::{null, null_mut}, CStr, c_char};
 use ez_string_lib::include::ez_strcpy;
 mod test_lib;
 use test_lib::test_str;

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 use crate::include::ez_strcmp_error_code_EZ_STRCMP_NULL as ESN;
 use ::std::ffi::{c_char, c_int};
-use errno::{Errno, set_errno};
-use libc::EINVAL;
+use ::errno::{Errno, set_errno};
+use ::libc::EINVAL;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_strcmp(str1: *const c_char, str2: *const c_char) -> c_int {
