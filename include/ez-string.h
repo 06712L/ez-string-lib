@@ -75,6 +75,7 @@ char *ez_strcpy(char *target, const char *str);
  *
  * @note if n is 0, return target and do nothing
  * @note if n is not 0, append a null terminator to the target string
+ * @note if target equal str, return a pointer to the target and do nothing
  *
  * @see ez_memcpy()
  */
