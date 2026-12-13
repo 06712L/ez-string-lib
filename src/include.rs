@@ -41,7 +41,7 @@ unsafe extern "C" {
     ) -> *mut ::std::ffi::c_char;
 }
 unsafe extern "C" {
-    #[doc = " @brief copy a limited number of characters from a string to the target\n\n @param target destination buffer\n @param str source string\n @param n maximum number of characters to copy\n @return char* a pointer to the target\n @retval NULL either argument is NULL; also set errno to EINVAL\n\n @note if n is 0, return target and do nothing\n @note if n is not 0, append a null terminator to the target string\n\n @see ez_memcpy()"]
+    #[doc = " @brief copy a limited number of characters from a string to the target\n\n @param target destination buffer\n @param str source string\n @param n maximum number of characters to copy\n @return char* a pointer to the target\n @retval NULL either argument is NULL; also set errno to EINVAL\n\n @note if n is 0, return target and do nothing\n @note if n is not 0, append a null terminator to the target string\n @note if target equal str, return a pointer to the target and do nothing\n\n @see ez_memcpy()"]
     pub fn ez_strncpy(
         target: *mut ::std::ffi::c_char,
         str_: *const ::std::ffi::c_char,
