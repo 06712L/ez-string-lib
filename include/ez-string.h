@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1-alpha.1
- * @date 2026-12-11
+ * @date 2026-12-14
  *
  * @copyright Copyright (c) 2026 Xie
  *
