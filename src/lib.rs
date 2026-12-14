@@ -8,3 +8,4 @@ mod strcmp;
 mod strcpy;
 mod strlen;
 mod strncpy;
+mod strstr;
