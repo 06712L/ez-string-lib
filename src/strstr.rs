@@ -17,18 +17,19 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
 }
 
 fn streq(haystack: *const c_char, needle: *const c_char) -> bool {
-    loop {
-        unsafe {
-            let mut haystack: *const u8 = haystack.cast();
-            let mut needle: *const u8 = needle.cast();
-            while haystack.read() == needle.read() {
-                if needle.read() == b'\0' {
-                    return true;
-                }
-                haystack = haystack.add(1);
-                needle = needle.add(1);
+    unsafe {
+        let mut haystack: *const u8 = haystack.cast();
+        let mut needle: *const u8 = needle.cast();
+        loop {
+            let n = needle.read();
+            if n != haystack.read() {
+                return false;
             }
-            return false;
+            if n == b'\0' {
+                return true;
+            }
+            haystack = haystack.add(1);
+            needle = needle.add(1);
         }
     }
 }
