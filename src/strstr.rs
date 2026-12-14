@@ -1,7 +1,9 @@
 use ::errno::{Errno, set_errno};
+use ::std::{
+    ffi::c_char,
+    ptr::{null, null_mut},
+};
 use libc::EINVAL;
-use ::std::{ffi::c_char, ptr::{null, null_mut}};
-
 
 pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *mut c_char {
     if haystack.is_null() || needle.is_null() {
