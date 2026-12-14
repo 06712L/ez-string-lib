@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 use std::ffi::CStr;
 #[allow(nonstandard_style)]
-pub const test_str: [&CStr; 26] = [
+pub const test_str: [&CStr; 27] = [
     c"aab",
     c"ababc",
     c"aaaaaaaaaaaabc",
