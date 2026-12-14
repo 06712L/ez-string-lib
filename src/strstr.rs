@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use ::errno::{Errno, set_errno};
 use ::std::{
     ffi::c_char,
