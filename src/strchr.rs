@@ -1,7 +1,7 @@
-use ::std::{ffi::c_char, ptr::null_mut};
-use ::libc::EINVAL;
-use ::errno::{set_errno, Errno};
 use crate::include::ez_strlen;
+use ::errno::{Errno, set_errno};
+use ::libc::EINVAL;
+use ::std::{ffi::c_char, ptr::null_mut};
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_strchr(s: *const c_char, c: c_char) -> *mut c_char {
@@ -19,11 +19,9 @@ pub extern "C" fn ez_strchr(s: *const c_char, c: c_char) -> *mut c_char {
             let sc: u8 = s.read();
             if sc == b'\0' {
                 return null_mut();
-            }
-            else if sc == c {
+            } else if sc == c {
                 return s.cast_mut().cast();
-            }
-            else {
+            } else {
                 s = s.add(1);
             }
         }

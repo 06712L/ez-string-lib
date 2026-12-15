@@ -4,9 +4,9 @@
 
 // Include modules
 pub mod include;
+mod strchr;
 mod strcmp;
 mod strcpy;
 mod strlen;
 mod strncpy;
 mod strstr;
-mod strchr;
