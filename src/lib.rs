@@ -10,3 +10,4 @@ mod strcpy;
 mod strlen;
 mod strncpy;
 mod strstr;
+mod strrchr;
