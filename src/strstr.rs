@@ -6,6 +6,7 @@ use ::std::{
 };
 use libc::EINVAL;
 
+#[unsafe(no_mangle)]
 pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *mut c_char {
     if haystack.is_null() || needle.is_null() {
         set_errno(Errno(EINVAL));
@@ -16,7 +17,7 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
     if haystack == needle || unsafe { needle.read() } == b'\0' {
         return haystack.cast_mut().cast();
     }
-    todo!("ez_strstr() is waiting for ez_strchr() to implement. ⏳");
+    todo!("ez_strstr() is waiting for lazy me to start working");
 }
 
 fn streq(haystack: *const c_char, needle: *const c_char) -> bool {
