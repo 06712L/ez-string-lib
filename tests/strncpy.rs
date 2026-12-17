@@ -52,6 +52,31 @@ test_errno!(
 );
 
 #[test]
+fn str_copy_n_plus_one() {
+    for str_ in test_str {
+        let len = unsafe { strlen(str_.as_ptr()) + 1 };
+        let size = len + 1;
+        let mut ez_test: Box<[c_char]> = vec![0; size].into_boxed_slice();
+        assert_ne!(
+            unsafe { ez_strncpy(ez_test.as_mut_ptr(), str_.as_ptr(), len) },
+            null_mut(),
+            "str or ez_test may be NULL"
+        );
+        let mut std_test: Box<[c_char]> = vec![0; size].into_boxed_slice();
+        unsafe {
+            strncpy(std_test.as_mut_ptr(), str_.as_ptr(), len);
+        }
+        assert!(
+            std_test.eq(&ez_test),
+            "str: {:?}\nez_test: {:?}\nstd_test{:?}",
+            str_,
+            unsafe { CStr::from_ptr(ez_test.as_ptr()) },
+            unsafe { CStr::from_ptr(std_test.as_ptr()) }
+        );
+    }
+}
+
+#[test]
 fn str_all_copy() {
     for str_ in test_str {
         let len = unsafe { strlen(str_.as_ptr()) };
