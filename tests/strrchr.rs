@@ -24,7 +24,7 @@ fn str_rchr() {
             assert_eq!(
                 ez_test, std_test,
                 "s: {:?}\nc: {c}\nez_test: {:p}\nstd_test: {:p}",
-                s,ez_test, std_test
+                s, ez_test, std_test
             );
         }
     }

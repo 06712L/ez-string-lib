@@ -2,8 +2,8 @@
 use crate::include::ez_strlen;
 use ::errno::{Errno, set_errno};
 use ::libc::EINVAL;
-use std::ptr::null;
 use ::std::{ffi::c_char, ptr::null_mut};
+use std::ptr::null;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_strrchr(s: *const c_char, c: c_char) -> *mut c_char {
