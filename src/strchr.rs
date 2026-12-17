@@ -14,8 +14,8 @@ pub extern "C" fn ez_strchr(s: *const c_char, c: c_char) -> *mut c_char {
     if c == b'\0' {
         return unsafe { s.cast_mut().add(ez_strlen(s)) };
     }
-    let mut s: *const u8 = s.cast();
     unsafe {
+        let mut s: *const u8 = s.cast();
         loop {
             let sc: u8 = s.read();
             if sc == b'\0' {
