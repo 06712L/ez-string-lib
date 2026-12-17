@@ -22,9 +22,8 @@ pub extern "C" fn ez_strchr(s: *const c_char, c: c_char) -> *mut c_char {
                 return null_mut();
             } else if sc == c {
                 return s.cast_mut().cast();
-            } else {
-                s = s.add(1);
             }
+            s = s.add(1);
         }
     }
 }
