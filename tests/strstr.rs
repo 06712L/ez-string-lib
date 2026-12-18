@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use ::errno::{Errno, errno, set_errno};
 use ::libc::{EINVAL, strstr};
 use ::std::ptr::{null, null_mut};
