@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-use crate::include::ez_strlen;
+use crate::ez_str::ez_strlen;
 use ::errno::{Errno, set_errno};
 use ::libc::EINVAL;
 use ::std::{ffi::c_char, ptr::null_mut};

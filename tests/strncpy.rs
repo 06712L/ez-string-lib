@@ -4,7 +4,7 @@ use ::std::{
     ffi::{CStr, c_char},
     ptr::{null, null_mut},
 };
-use ez_string_lib::include::ez_strncpy;
+use ez_string_lib::ez_str::ez_strncpy;
 mod test_lib;
 use test_lib::test_str;
 

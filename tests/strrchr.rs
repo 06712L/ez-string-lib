@@ -2,7 +2,7 @@
 use ::errno::{Errno, errno, set_errno};
 use ::libc::{EINVAL, strrchr};
 use ::std::ptr::null_mut;
-use ez_string_lib::include::ez_strrchr;
+use ez_string_lib::ez_str::ez_strrchr;
 mod test_lib;
 use test_lib::test_str;
 

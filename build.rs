@@ -9,5 +9,5 @@ fn main() {
     let mut output = String::from("// SPDX-License-Identifier: MIT\n");
     output.push_str(&bindgen.to_string());
 
-    fs::write("src/include.rs", output).expect("Failed to write bindings");
+    fs::write("src/ez_str.rs", output).expect("Failed to write bindings");
 }

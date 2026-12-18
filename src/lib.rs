@@ -3,7 +3,7 @@
 #![allow(non_upper_case_globals)]
 
 // Include modules
-pub mod include;
+pub mod ez_str;
 mod strchr;
 mod strcmp;
 mod strcpy;
