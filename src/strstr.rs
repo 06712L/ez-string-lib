@@ -1,12 +1,8 @@
 // SPDX-License-Identifier: MIT
 use ::errno::{Errno, set_errno};
-use ::std::{
-    ffi::c_char,
-    ptr::null_mut,
-};
+use ::std::{ffi::c_char, ptr::null_mut};
+use STRQERESULTS::{EQ, HAYSTACKEND, NE};
 use libc::EINVAL;
-use STRQERESULTS::{EQ, NE, HAYSTACKEND};
-
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *mut c_char {
@@ -19,7 +15,7 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
     if haystack == needle || unsafe { needle.read() } == b'\0' {
         return haystack.cast_mut().cast();
     }
-    if unsafe {haystack.read()} == b'\0' {
+    if unsafe { haystack.read() } == b'\0' {
         return null_mut();
     }
     // PERF: Switch to two_way
@@ -29,7 +25,7 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
             match result {
                 EQ => return haystack.cast_mut().cast(),
                 NE => haystack = haystack.add(1),
-                HAYSTACKEND => return null_mut()
+                HAYSTACKEND => return null_mut(),
             }
         }
     }
@@ -38,7 +34,7 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
 enum STRQERESULTS {
     EQ,
     NE,
-    HAYSTACKEND
+    HAYSTACKEND,
 }
 fn streq(haystack: *const u8, needle: *const u8) -> STRQERESULTS {
     unsafe {
