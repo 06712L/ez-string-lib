@@ -12,3 +12,4 @@ mod strncpy;
 mod strrchr;
 mod strstr;
 mod isupper;
+mod islower;
