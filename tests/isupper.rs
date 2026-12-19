@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use ::libc::isupper;
 use ez_string_lib::ez_str::ez_isupper;
 use std::ffi::c_int;

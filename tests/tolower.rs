@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use ::libc::tolower;
 use ez_string_lib::ez_str::ez_tolower;
 use std::ffi::{c_char, c_int};

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use crate::ez_str::ez_islower as islower;
 use ::std::ffi::c_char;
 

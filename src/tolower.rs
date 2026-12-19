@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use crate::ez_str::ez_isupper as isupper;
 use ::std::ffi::c_char;
 
