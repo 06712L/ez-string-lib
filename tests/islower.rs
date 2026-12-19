@@ -5,6 +5,6 @@ use ::libc::islower;
 #[test]
 fn char_whether_is_lower() {
     for c in 0..=u8::MAX {
-        unsafe {assert_eq!(islower(c as c_int) >= 1, ez_islower(c.cast_signed()), "c: {c}")};
+        unsafe {assert_eq!(islower(c as c_int) >= 1, ez_islower(c.cast_signed()), "c: {c}");}
     }
 }
