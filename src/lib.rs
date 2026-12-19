@@ -11,3 +11,4 @@ mod strlen;
 mod strncpy;
 mod strrchr;
 mod strstr;
+mod isupper;
