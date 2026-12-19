@@ -4,6 +4,7 @@
 
 // Include modules
 pub mod ez_str;
+// TODO: support c_char is unsigned
 mod strchr;
 mod strcmp;
 mod strcpy;
