@@ -12,11 +12,11 @@ fn char_is_upper() {
 #[test]
 fn char_is_not_upper() {
     for c in 0u8..u8::MAX {
-        if unsafe {isupper(c as c_int)} < 1 { 
-            unsafe {assert_eq!(isupper(c as c_int) >= 1, ez_isupper(c.cast_signed()), "c: {c}")};
+        if matches!(c, b'A'..=b'Z') { 
+            continue;
         }
         else {
-            continue;
+            unsafe {assert_eq!(isupper(c as c_int) >= 1, ez_isupper(c.cast_signed()), "c: {c}")};
         }
     }
 }

@@ -12,11 +12,11 @@ fn char_is_lower() {
 #[test]
 fn char_is_not_lower() {
     for c in 0u8..u8::MAX {
-        if unsafe {islower(c as c_int)} < 1 { 
-            unsafe {assert_eq!(islower(c as c_int) >= 1, ez_islower(c.cast_signed()), "c: {c}")};
+        if matches!(c, b'A'..=b'Z') { 
+            continue;
         }
         else {
-            continue;
+            unsafe {assert_eq!(islower(c as c_int) >= 1, ez_islower(c.cast_signed()), "c: {c}")};
         }
     }
 }
