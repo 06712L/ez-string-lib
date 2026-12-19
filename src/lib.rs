@@ -5,6 +5,8 @@
 // Include modules
 pub mod ez_str;
 // TODO: support c_char is unsigned
+mod islower;
+mod isupper;
 mod strchr;
 mod strcmp;
 mod strcpy;
@@ -12,7 +14,5 @@ mod strlen;
 mod strncpy;
 mod strrchr;
 mod strstr;
-mod isupper;
-mod islower;
-mod toupper;
 mod tolower;
+mod toupper;
