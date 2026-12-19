@@ -14,3 +14,4 @@ mod strstr;
 mod isupper;
 mod islower;
 mod toupper;
+mod tolower;
