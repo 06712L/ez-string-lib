@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use ::std::ffi::c_char;
 
 #[inline(always)]
