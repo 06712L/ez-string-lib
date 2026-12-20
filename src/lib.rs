@@ -2,7 +2,7 @@
 #![allow(non_camel_case_types)]
 #![allow(non_upper_case_globals)]
 
-// Include modules
+// Include implementation
 pub mod ez_str;
 // TODO: support c_char is unsigned
 mod islower;
@@ -16,3 +16,6 @@ mod strrchr;
 mod strstr;
 mod tolower;
 mod toupper;
+
+// Auxiliary modules
+mod lower_upper_diff;
