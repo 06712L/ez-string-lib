@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 use ::std::ffi::c_char;
+use crate::c_char_and_u8::c_char_to_u8;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_islower(c: c_char) -> bool {
-    matches!(c.cast_unsigned(), b'a'..=b'z')
+    matches!(c_char_to_u8(c), b'a'..=b'z')
 }
