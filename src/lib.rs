@@ -15,6 +15,7 @@ mod strrchr;
 mod strstr;
 mod tolower;
 mod toupper;
+mod memcmp;
 
 // Auxiliary modules
 mod c_char_and_u8;

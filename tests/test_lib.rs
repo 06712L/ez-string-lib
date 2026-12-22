@@ -34,14 +34,22 @@ pub const test_str: [&CStr; 27] = [
 #[macro_export]
 macro_rules! max {
     ($a: expr, $b: expr) => {
-        if ($a) > ($b) { $a } else { $b }
+        {
+            let a = $a;
+            let b = $b;
+            if (a) > (b) { a } else { b }
+        }
     };
 }
 
 #[macro_export]
 macro_rules! min {
     ($a: expr, $b: expr) => {
-        if ($a) < ($b) { $a } else { $b }
+        {
+            let a = $a;
+            let b = $b;
+            if (a) < (b) { a } else { b }
+        }
     };
 }
 
