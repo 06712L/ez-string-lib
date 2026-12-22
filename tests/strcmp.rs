@@ -12,17 +12,18 @@ test_errno!(all_null, ez_strcmp(null(), null()), ESN as c_int, EINVAL);
 
 test_errno!(
     str1_null,
-    ez_strcmp(test_str[0].as_ptr(), null()),
+    ez_strcmp(null(), test_str[0].as_ptr()),
     ESN,
     EINVAL
 );
 
 test_errno!(
     str2_null,
-    ez_strcmp(null(), test_str[0].as_ptr()),
+    ez_strcmp(test_str[0].as_ptr(), null()),
     ESN,
     EINVAL
 );
+
 
 #[test]
 fn str_eq() {
