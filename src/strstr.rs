@@ -73,6 +73,7 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
     }
 }
 
+#[inline]
 fn strstr2_c(mut haystack: *const u8, needle: *const u8) -> *mut c_char {
     unsafe {
         let nl: u16 = (needle.read() as u16) << 8 | needle.add(1).read() as u16;
@@ -90,6 +91,7 @@ fn strstr2_c(mut haystack: *const u8, needle: *const u8) -> *mut c_char {
     }
 }
 
+#[inline]
 fn strstr3_c(mut haystack: *const u8, needle: *const u8) -> *mut c_char {
     unsafe {
         let nl: u32 = (needle.read() as u32) << 16
