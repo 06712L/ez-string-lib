@@ -1,7 +1,7 @@
-use ::std::ffi::{c_void, c_int};
-use ::errno::{set_errno, Errno};
-use ::libc::EINVAL;
 use crate::ez_str::ez_memcmp_error_code_EZ_MEMCMP_NULL as EMN;
+use ::errno::{Errno, set_errno};
+use ::libc::EINVAL;
+use ::std::ffi::{c_int, c_void};
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_memcmp(mem1: *const c_void, mem2: *const c_void, n: usize) -> c_int {

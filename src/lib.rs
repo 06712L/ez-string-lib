@@ -6,6 +6,7 @@
 pub mod ez_str;
 mod islower;
 mod isupper;
+mod memcmp;
 mod strchr;
 mod strcmp;
 mod strcpy;
@@ -15,7 +16,6 @@ mod strrchr;
 mod strstr;
 mod tolower;
 mod toupper;
-mod memcmp;
 
 // Auxiliary modules
 mod c_char_and_u8;

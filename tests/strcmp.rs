@@ -24,7 +24,6 @@ test_errno!(
     EINVAL
 );
 
-
 #[test]
 fn str_eq() {
     for str_ in test_str {
