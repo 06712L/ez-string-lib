@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use crate::ez_str::ez_memcmp_error_code_EZ_MEMCMP_NULL as EMN;
 use ::errno::{Errno, set_errno};
 use ::libc::EINVAL;
