@@ -20,6 +20,12 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
     if haystack == needle || unsafe { needle.read() } == b'\0' {
         return haystack.cast_mut().cast();
     }
+
+    haystack = unsafe { ez_strchr(haystack.cast(), needle.read() as c_char).cast_const().cast() };
+    if haystack.is_null() {
+        return null_mut();
+    }
+
     unsafe {
         // handle empty haystack
         if haystack.read() == b'\0' {
@@ -27,7 +33,7 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
         }
         // handle short needle
         if needle.add(1).read() == b'\0' {
-            return ez_strchr(haystack.cast(), needle.read() as c_char);
+            return haystack.cast_mut().cast();
         } else if needle.add(2).read() == b'\0' {
             return strstr2_c(haystack.cast(), needle.cast());
         } else if needle.add(3).read() == b'\0' {
