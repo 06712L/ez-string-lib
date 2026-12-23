@@ -21,7 +21,11 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
         return haystack.cast_mut().cast();
     }
 
-    haystack = unsafe { ez_strchr(haystack.cast(), needle.read() as c_char).cast_const().cast() };
+    haystack = unsafe {
+        ez_strchr(haystack.cast(), needle.read() as c_char)
+            .cast_const()
+            .cast()
+    };
     if haystack.is_null() {
         return null_mut();
     }
