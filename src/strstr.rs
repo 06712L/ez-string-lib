@@ -62,6 +62,7 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
             };
         }
 
+        // Start search
         loop {
             match streq(haystack, ms) {
                 EQ => {
