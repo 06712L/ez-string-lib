@@ -6,7 +6,7 @@ use ::std::{
     ffi::{c_char, c_void},
     ptr::null_mut,
 };
-use STRQERESULTS::{EQ, HAYSTACKEND, NE};
+use STRQERESULTS::*;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *mut c_char {
@@ -42,38 +42,40 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
     }
 
     unsafe {
-        let (ms, needle_len) = find_ms_and_p(needle);
+        let (ms, p, needle_len) = find_ms_and_p(needle);
         let needle_right_len = needle_len - (ms.addr() - needle.addr());
         let needle_left_len = needle_len - needle_right_len;
 
         // Decide move distance
-        let mut move_dist = if needle_left_len > needle_right_len {
+        let mut already_cmp = 0;
+        let move_dist = if needle_left_len > needle_right_len {
             needle_left_len
+        } else if ez_memcmp(needle.cast(), ms.cast(), needle_left_len) == 0 {
+            already_cmp = needle_len - p;
+            p
         } else {
             needle_right_len
-        };
-        if needle_left_len <= needle_right_len
-            && ez_memcmp(needle.cast(), ms.cast(), needle_left_len) == 0
-        {
-            move_dist = if needle_left_len > needle_right_len {
-                1
-            } else {
-                0
-            };
-        }
+        } + if already_cmp == 0 {1} else {0};
+
 
         // Start search
+        let mut result = true; // true = EQ, false = NE
         loop {
-            match streq(haystack, ms) {
+            match streq(if result {haystack} else {haystack.add(already_cmp)},
+            if result {ms} else {ms.add(already_cmp)}) {
                 EQ => {
                     let left_haystack: *const c_void = haystack.sub(needle_left_len).cast();
                     if ez_memcmp(left_haystack, needle.cast(), needle_left_len) == 0 {
                         return left_haystack.cast_mut().cast();
                     } else {
+                        result = true;
                         haystack = haystack.add(move_dist);
                     }
                 }
-                NE(i) => haystack = haystack.add(i + 1),
+                NE(i) => {
+                    result = false;
+                    haystack = haystack.add(i + 1)
+                },
                 HAYSTACKEND => return null_mut(),
             }
         }
@@ -94,7 +96,7 @@ fn strstr2_c(mut haystack: *const u8, needle: *const u8) -> *mut c_char {
             hs = hs << 8 | c as u16;
             haystack = haystack.add(1);
         }
-        haystack.sub(1).cast_mut().cast()
+        haystack.sub(2).cast_mut().cast()
     }
 }
 
@@ -120,7 +122,7 @@ fn strstr3_c(mut haystack: *const u8, needle: *const u8) -> *mut c_char {
     }
 }
 
-fn find_ms_and_p(needle: *const u8) -> (*const u8, usize) {
+fn find_ms_and_p(needle: *const u8) -> (*const u8, usize, usize) {
     // (ms, p, needle_len)
     let mut result = [(1usize, 1usize, unsafe { ez_strlen(needle.cast()) }); 2];
     for lo in 0..2 {
@@ -151,7 +153,7 @@ fn find_ms_and_p(needle: *const u8) -> (*const u8, usize) {
         *p += 1;
     }
     let result = result[if result[0].0 <= result[1].0 { 1 } else { 0 }];
-    (unsafe { needle.add(result.0) }, result.2)
+    (unsafe { needle.add(result.0) }, result.1, result.2)
 }
 
 enum STRQERESULTS {

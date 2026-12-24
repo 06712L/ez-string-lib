@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 use std::ffi::CStr;
 #[allow(nonstandard_style)]
-pub const test_str: [&CStr; 27] = [
+pub const test_str: [&CStr; 31] = [
     c"aab",
     c"ababc",
     c"aaaaaaaaaaaabc",
@@ -19,16 +19,20 @@ pub const test_str: [&CStr; 27] = [
     c"0123456789.",
     c"test\rtest\n",
     c"67%",
-    c"Don't give up!",
+    c"Rite of Roll Wood",
     c"2^3=?",
     c"test@test.test",
-    c"~/Download/test.mp4",
+    c"~/Downloads/test.mp4",
     c"long long long long long long long long long long long long long long",
     c"long long long long long long long long",
     c"",
+    c"啊喔喔，看看這人還在嘗試破壞這個遊戲",
     c"OH NO NO NO",
     c"I can't fix you",
     c"676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767",
+    c"ow",
+    c"喔喔",
+    c"4",
 ];
 
 #[macro_export]
