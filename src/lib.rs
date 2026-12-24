@@ -18,5 +18,4 @@ mod tolower;
 mod toupper;
 
 // Auxiliary modules
-mod c_char_and_u8;
 mod lower_upper_diff;
