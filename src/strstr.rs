@@ -55,14 +55,19 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
             p
         } else {
             needle_right_len
-        } + if already_cmp == 0 {1} else {0};
-
+        } + if already_cmp == 0 { 1 } else { 0 };
 
         // Start search
         let mut result = true; // true = EQ, false = NE
         loop {
-            match streq(if result {haystack} else {haystack.add(already_cmp)},
-            if result {ms} else {ms.add(already_cmp)}) {
+            match streq(
+                if result {
+                    haystack
+                } else {
+                    haystack.add(already_cmp)
+                },
+                if result { ms } else { ms.add(already_cmp) },
+            ) {
                 EQ => {
                     let left_haystack: *const c_void = haystack.sub(needle_left_len).cast();
                     if ez_memcmp(left_haystack, needle.cast(), needle_left_len) == 0 {
@@ -75,7 +80,7 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
                 NE(i) => {
                     result = false;
                     haystack = haystack.add(i + 1)
-                },
+                }
                 HAYSTACKEND => return null_mut(),
             }
         }
