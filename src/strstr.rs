@@ -31,10 +31,6 @@ pub extern "C" fn ez_strstr(haystack: *const c_char, needle: *const c_char) -> *
     }
 
     unsafe {
-        // handle empty haystack
-        if haystack.read() == b'\0' {
-            return null_mut();
-        }
         // handle short needle
         if needle.add(1).read() == b'\0' {
             return haystack.cast_mut().cast();
