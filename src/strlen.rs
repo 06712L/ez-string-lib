@@ -11,6 +11,9 @@ pub extern "C" fn ez_strlen(str_: *const c_char) -> usize {
         return size_max_m1;
     }
     unsafe {
+        if str_.cast::<u8>().read() == b'\0' {
+            return 0;
+        }
         let mut ptr: *const u8 = str_.cast();
         let mut len: usize = 0;
         while ptr.read() != b'\0' {
