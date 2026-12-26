@@ -1,6 +1,9 @@
-use ::std::{ffi::{c_void, c_char}, ptr::null_mut};
 use ::errno::{Errno, set_errno};
 use ::libc::EINVAL;
+use ::std::{
+    ffi::{c_char, c_void},
+    ptr::null_mut,
+};
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_memchr(s: *const c_void, c: c_char, n: usize) -> *mut c_void {

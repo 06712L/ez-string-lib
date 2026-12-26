@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 use ::errno::{Errno, errno, set_errno};
-use libc::strlen;
 use ::libc::{EINVAL, memchr};
-use std::{ffi::{c_char, c_void}};
 use ::std::ptr::null_mut;
 use ez_string_lib::ez_str::ez_memchr;
+use libc::strlen;
+use std::ffi::{c_char, c_void};
 mod test_lib;
 use test_lib::test_str;
 
@@ -26,7 +26,7 @@ test_errno!(
 fn str_chr() {
     for s in test_str {
         for c in u8::MIN..=u8::MAX {
-            let n = unsafe {max!(strlen(s.as_ptr()), 1)};
+            let n = unsafe { max!(strlen(s.as_ptr()), 1) };
             set_errno(Errno(0));
             let ez_test = unsafe { ez_memchr(s.as_ptr().cast(), c as c_char, n) };
             assert_ne!(errno(), Errno(EINVAL), "s may be NULL");
