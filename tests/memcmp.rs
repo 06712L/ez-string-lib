@@ -74,7 +74,7 @@ const WIDTH: usize = 2;
 
 #[test]
 fn u16_eq() {
-    for i in u16::MIN..u16::MAX {
+    for i in u16::MIN..=u16::MAX {
         let i: *const c_void = (&raw const i).cast();
         set_errno(Errno(0));
         let ez_test = sign!(unsafe { ez_memcmp(i, i, WIDTH) });
@@ -91,8 +91,8 @@ fn u16_eq() {
 
 #[test]
 fn u16_diff() {
-    for i in u16::MIN..u16::MAX {
-        for j in u16::MIN..0x1ff {
+    for i in u16::MIN..=u16::MAX {
+        for j in u16::MIN..=0x1ff {
             if i == j {
                 continue;
             }
