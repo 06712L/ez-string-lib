@@ -55,18 +55,16 @@ macro_rules! min {
 
 #[macro_export]
 macro_rules! sign {
-    ($x: expr) => {
-        {
-            let x = $x;
-            if x > 0 {
-                1
-            } else if x < 0 {
-                -1
-            } else {
-                0
-            }
+    ($x: expr) => {{
+        let x = $x;
+        if x > 0 {
+            1
+        } else if x < 0 {
+            -1
+        } else {
+            0
         }
-    };
+    }};
 }
 
 #[macro_export]
