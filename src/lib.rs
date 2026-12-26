@@ -12,6 +12,7 @@ mod memrchr;
 mod strchr;
 mod strcmp;
 mod strcpy;
+mod strdup;
 mod strlen;
 mod strncpy;
 mod strrchr;
