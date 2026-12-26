@@ -12,9 +12,9 @@ pub extern "C" fn ez_memchr(s: *const c_void, c: c_char, n: usize) -> *mut c_voi
         set_errno(Errno(EINVAL));
         return null_mut();
     }
-    let mut s: *const u8 = s.cast();
-    let c: u8 = c as u8;
     unsafe {
+        let mut s: *const u8 = s.cast();
+        let c: u8 = c as u8;
         for _ in 0..n {
             if s.read() == c {
                 return s.cast_mut().cast();
