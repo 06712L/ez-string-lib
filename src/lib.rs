@@ -17,6 +17,7 @@ mod strrchr;
 mod strstr;
 mod tolower;
 mod toupper;
+mod memrchr;
 
 // Auxiliary modules
 mod lower_upper_diff;
