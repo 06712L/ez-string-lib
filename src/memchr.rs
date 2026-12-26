@@ -1,0 +1,22 @@
+use ::std::{ffi::{c_void, c_char}, ptr::null_mut};
+use ::errno::{Errno, set_errno};
+use ::libc::EINVAL;
+
+#[unsafe(no_mangle)]
+pub extern "C" fn ez_memchr(s: *const c_void, c: c_char, n: usize) -> *mut c_void {
+    if s.is_null() || n == 0 {
+        set_errno(Errno(EINVAL));
+        return null_mut();
+    }
+    let mut s: *const u8 = s.cast();
+    let c: u8 = c as u8;
+    unsafe {
+        for _ in 0..n {
+            if s.read() == c {
+                return s.cast_mut().cast();
+            }
+            s = s.add(1);
+        }
+        null_mut()
+    }
+}
