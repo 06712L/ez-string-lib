@@ -8,6 +8,7 @@ mod islower;
 mod isupper;
 mod memchr;
 mod memcmp;
+mod memset;
 mod memrchr;
 mod strchr;
 mod strcmp;
