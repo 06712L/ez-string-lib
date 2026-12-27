@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use ::libc::{EINVAL, memset, strcmp};
 use ::std::{ffi::c_char, ptr::null_mut};
 use ez_string_lib::ez_str::ez_memset;
