@@ -23,7 +23,7 @@ fn str_rchr() {
             let std_test = unsafe { strrchr(s.as_ptr(), c.try_into().unwrap()) };
             assert_eq!(
                 ez_test, std_test,
-                "s: {:?}\nc: {c}\nez_test: {:p}\nstd_test: {:p}",
+                "s: {:?}, c: {c}, ez_test: {:p}, std_test: {:p}",
                 s, ez_test, std_test
             );
         }

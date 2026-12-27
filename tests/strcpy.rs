@@ -40,7 +40,7 @@ fn str_cpy() {
         }
         assert!(
             std_test.eq(&ez_test),
-            "str: {:?}\nez_test: {:?}\nstd_test{:?}",
+            "str: {:?}, ez_test: {:?}, std_test{:?}",
             str_,
             unsafe { CStr::from_ptr(ez_test.as_ptr()) },
             unsafe { CStr::from_ptr(std_test.as_ptr()) }

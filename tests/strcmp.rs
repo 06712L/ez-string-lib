@@ -34,7 +34,7 @@ fn str_eq() {
         let std_test = sign!(unsafe { strcmp(str_, str_) });
         assert_eq!(
             ez_test, std_test,
-            "ez_test: {ez_test}\nstd_test: {std_test}"
+            "ez_test: {ez_test}, std_test: {std_test}"
         );
     }
 }
@@ -54,7 +54,7 @@ fn str_diff() {
             let std_test = sign!(unsafe { strcmp(str1_p, str2_p) });
             assert_eq!(
                 ez_test, std_test,
-                "ez_test: {ez_test}\nstd_test: {std_test}"
+                "ez_test: {ez_test}, std_test: {std_test}"
             );
         }
     }

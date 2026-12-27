@@ -20,7 +20,7 @@ fn str_len() {
         let std_test = unsafe { strlen(str_.as_ptr()) };
         assert_eq!(
             ez_test, std_test,
-            "ez_test: {ez_test}\nstd_test: {std_test}"
+            "ez_test: {ez_test}, std_test: {std_test}"
         );
     }
 }

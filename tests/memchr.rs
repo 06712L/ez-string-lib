@@ -33,7 +33,7 @@ fn str_chr() {
             let std_test = unsafe { memchr(s.as_ptr().cast(), c.into(), n) };
             assert_eq!(
                 ez_test, std_test,
-                "s: {:?}\nc: {c}\nez_test: {:p}\nstd_test: {:p}",
+                "s: {:?}, c: {c}, ez_test: {:p}, std_test: {:p}",
                 s, ez_test, std_test
             );
         }
@@ -52,7 +52,7 @@ fn u16_chr() {
             let std_test = unsafe { memchr(s_p, c.into(), n) };
             assert_eq!(
                 ez_test, std_test,
-                "s: {s}\nc: {c}\nez_test: {:p}\nstd_test: {:p}",
+                "s: {s}, c: {c}, ez_test: {:p}, std_test: {:p}",
                 ez_test, std_test
             );
         }

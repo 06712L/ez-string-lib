@@ -25,7 +25,7 @@ fn str_cpy() {
         }
         assert!(
             unsafe { strcmp(ez_test, std_test) } == 0,
-            "str: {:?}\nez_test: {:?}\nstd_test: {:?}",
+            "str: {:?}, ez_test: {:?}, std_test: {:?}",
             str_,
             unsafe { CStr::from_ptr(ez_test) },
             unsafe { CStr::from_ptr(std_test) }

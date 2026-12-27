@@ -57,7 +57,7 @@ fn str_substr_a_char() {
             assert_eq!(
                 ez_test,
                 std_test,
-                "haystack: {:?}\nhaystack addr: {:p}\nc: {}",
+                "haystack: {:?}, haystack addr: {:p}, c: {}",
                 haystack,
                 haystack.as_ptr(),
                 c
@@ -77,7 +77,7 @@ fn str_substr_a_str() {
             assert_eq!(
                 ez_test,
                 std_test,
-                "haystack: {:?}\nhaystack addr: {:p}\nneedle: {:?}",
+                "haystack: {:?}, haystack addr: {:p}, needle: {:?}",
                 haystack,
                 haystack.as_ptr(),
                 needle

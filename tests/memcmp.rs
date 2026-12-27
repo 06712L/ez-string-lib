@@ -43,7 +43,7 @@ fn str_eq() {
         let std_test = sign!(unsafe { memcmp(str_, str_, size) });
         assert_eq!(
             ez_test, std_test,
-            "ez_test: {ez_test}\nstd_test: {std_test}"
+            "ez_test: {ez_test}, std_test: {std_test}"
         );
     }
 }
@@ -64,7 +64,7 @@ fn str_diff() {
             let std_test = sign!(unsafe { memcmp(str1_p, str2_p, size) });
             assert_eq!(
                 ez_test, std_test,
-                "ez_test: {ez_test}\nstd_test: {std_test}"
+                "ez_test: {ez_test}, std_test: {std_test}"
             );
         }
     }
@@ -83,7 +83,7 @@ fn u16_eq() {
         assert_eq!(
             ez_test,
             std_test,
-            "i: {}\nez_test: {ez_test}\nstd_test: {std_test}",
+            "i: {}, ez_test: {ez_test}, std_test: {std_test}",
             unsafe { (i as *const u16).read() }
         );
     }
@@ -105,7 +105,7 @@ fn u16_diff() {
             assert_eq!(
                 ez_test,
                 std_test,
-                "i: {}\nj: {}\nez_test: {ez_test}\nstd_test: {std_test}",
+                "i: {}, j: {}, ez_test: {ez_test}, std_test: {std_test}",
                 unsafe { (i as *const u16).read() },
                 unsafe { (j as *const u16).read() }
             );
