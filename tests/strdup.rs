@@ -1,6 +1,5 @@
-use libc::free;
 // SPDX-License-Identifier: MIT
-use ::libc::{EINVAL, strcmp, strdup};
+use ::libc::{EINVAL, strcmp, strdup, free};
 use ::std::{
     ffi::CStr,
     ptr::{null, null_mut},
@@ -20,7 +19,7 @@ fn str_cpy() {
         }
         let std_test = unsafe { strdup(str_.as_ptr()) };
         if std_test.is_null() {
-            unsafe { free(ez_test.cast()) };
+            unsafe { free(ez_test.cast()); }
             panic!("Allocation memory failed!");
         }
         assert!(
@@ -30,5 +29,9 @@ fn str_cpy() {
             unsafe { CStr::from_ptr(ez_test) },
             unsafe { CStr::from_ptr(std_test) }
         );
+        unsafe { 
+            free(ez_test.cast());
+            free(std_test.cast());
+        }
     }
 }
