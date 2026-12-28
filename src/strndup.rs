@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use crate::{ez_str::ez_strlen, strncpy::_strncpy};
 use ::errno::{Errno, set_errno};
 use ::libc::{EINVAL, ENOMEM, EOVERFLOW, malloc};
