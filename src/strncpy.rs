@@ -17,17 +17,21 @@ pub extern "C" fn ez_strncpy(target: *mut c_char, str_: *const c_char, n: usize)
         let str_len = unsafe { ez_strlen(str_) };
         if str_len < n { str_len } else { n }
     };
-    {
-        unsafe {
-            let mut target: *mut u8 = target.cast();
-            let mut str_: *const u8 = str_.cast();
-            for _ in 0..n {
-                target.write(str_.read());
-                target = target.add(1);
-                str_ = str_.add(1);
-            }
-            target.write(b'\0');
+    _strncpy(target, str_, n)
+}
+
+pub fn _strncpy(target: *mut c_char, str_: *const c_char, n: usize) -> *mut c_char {
+{
+    unsafe {
+        let mut target: *mut u8 = target.cast();
+        let mut str_: *const u8 = str_.cast();
+        for _ in 0..n {
+            target.write(str_.read());
+            target = target.add(1);
+            str_ = str_.add(1);
         }
+        target.write(b'\0');
     }
-    target
+}
+target
 }

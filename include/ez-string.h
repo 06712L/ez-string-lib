@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1-alpha.1
- * @date 2026-12-14
+ * @date 2026-12-28
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -145,6 +145,7 @@ char *ez_strdup(const char *str);
  * @param str source string
  * @param n maximum number of characters to copy
  * @return char* the memory address of the allocated string
+ * @retval NULL n is 0; errno is unchanged
  * @retval NULL str is NULL; also set errno to EINVAL
  * @retval NULL memory allocation failed; also set errno to ENOMEM
  * @retval NULL integer overflow; also set errno to EOVERFLOW

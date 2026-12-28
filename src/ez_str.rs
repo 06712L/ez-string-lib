@@ -75,7 +75,7 @@ unsafe extern "C" {
     pub fn ez_strdup(str_: *const ::std::ffi::c_char) -> *mut ::std::ffi::c_char;
 }
 unsafe extern "C" {
-    #[doc = " @brief duplicate a limited number of characters from a string\n\n @param str source string\n @param n maximum number of characters to copy\n @return char* the memory address of the allocated string\n @retval NULL str is NULL; also set errno to EINVAL\n @retval NULL memory allocation failed; also set errno to ENOMEM\n @retval NULL integer overflow; also set errno to EOVERFLOW\n\n @note the allocated string is always null-terminated\n\n @see ez_strncpy()"]
+    #[doc = " @brief duplicate a limited number of characters from a string\n\n @param str source string\n @param n maximum number of characters to copy\n @return char* the memory address of the allocated string\n @retval NULL n is 0; errno is unchanged\n @retval NULL str is NULL; also set errno to EINVAL\n @retval NULL memory allocation failed; also set errno to ENOMEM\n @retval NULL integer overflow; also set errno to EOVERFLOW\n\n @note the allocated string is always null-terminated\n\n @see ez_strncpy()"]
     pub fn ez_strndup(str_: *const ::std::ffi::c_char, n: usize) -> *mut ::std::ffi::c_char;
 }
 unsafe extern "C" {
