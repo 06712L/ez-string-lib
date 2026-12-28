@@ -21,7 +21,6 @@ pub extern "C" fn ez_strncpy(target: *mut c_char, str_: *const c_char, n: usize)
 }
 
 pub fn _strncpy(target: *mut c_char, str_: *const c_char, n: usize) -> *mut c_char {
-{
     unsafe {
         let mut target: *mut u8 = target.cast();
         let mut str_: *const u8 = str_.cast();
@@ -32,6 +31,5 @@ pub fn _strncpy(target: *mut c_char, str_: *const c_char, n: usize) -> *mut c_ch
         }
         target.write(b'\0');
     }
-}
-target
+    target
 }
