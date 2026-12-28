@@ -1,7 +1,7 @@
-use ::std::{ffi::c_char, ptr::null_mut};
+use crate::{ez_str::ez_strlen, strncpy::_strncpy};
 use ::errno::{Errno, set_errno};
 use ::libc::{EINVAL, ENOMEM, EOVERFLOW, malloc};
-use crate::{ez_str::ez_strlen, strncpy::_strncpy};
+use ::std::{ffi::c_char, ptr::null_mut};
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_strndup(str_: *mut c_char, mut n: usize) -> *mut c_char {
@@ -14,12 +14,12 @@ pub extern "C" fn ez_strndup(str_: *mut c_char, mut n: usize) -> *mut c_char {
     }
     let result: *mut c_char = unsafe {
         let len = ez_strlen(str_);
-        n = if len > n {n} else {len};
+        n = if len > n { n } else { len };
         n = match n.checked_add(1) {
             Some(result) => result,
             None => {
                 set_errno(Errno(EOVERFLOW));
-                return null_mut()
+                return null_mut();
             }
         };
         let ptr = malloc(n) as *mut c_char;

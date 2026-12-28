@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-use ::libc::{EINVAL, free, strcmp, strndup, strlen};
+use ::libc::{EINVAL, free, strcmp, strlen, strndup};
 use ::std::{
     ffi::CStr,
     ptr::{null, null_mut},
@@ -15,7 +15,7 @@ test_errno!(n_zero, ez_strndup(test_str[0].as_ptr(), 0), null_mut(), 0);
 #[test]
 fn str_cpy_all() {
     for str_ in test_str {
-        let n = unsafe {max!(strlen(str_.as_ptr()), 1)};
+        let n = unsafe { max!(strlen(str_.as_ptr()), 1) };
         let ez_test = unsafe { ez_strndup(str_.as_ptr(), n) };
         if ez_test.is_null() {
             panic!("Allocation memory failed!");
@@ -44,7 +44,7 @@ fn str_cpy_all() {
 #[test]
 fn str_cpy_half() {
     for str_ in test_str {
-        let n = unsafe {max!(strlen(str_.as_ptr()) / 2, 1)};
+        let n = unsafe { max!(strlen(str_.as_ptr()) / 2, 1) };
         let ez_test = unsafe { ez_strndup(str_.as_ptr(), n) };
         if ez_test.is_null() {
             panic!("Allocation memory failed!");
@@ -69,7 +69,6 @@ fn str_cpy_half() {
         }
     }
 }
-
 
 #[test]
 fn str_cpy_9999() {
