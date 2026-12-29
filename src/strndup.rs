@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-use crate::{ez_str::ez_strlen, strncpy::_strncpy};
+use crate::{ez_str::ez_strnlen, strncpy::_strncpy};
 use ::errno::{Errno, set_errno};
 use ::libc::{EINVAL, ENOMEM, EOVERFLOW, malloc};
 use ::std::{ffi::c_char, ptr::null_mut};
@@ -14,8 +14,8 @@ pub extern "C" fn ez_strndup(str_: *mut c_char, mut n: usize) -> *mut c_char {
         return null_mut();
     }
     let result: *mut c_char = unsafe {
-        let len = ez_strlen(str_);
-        n = if len > n { n } else { len };
+        let len = ez_strnlen(str_, n);
+        n = if len < n { len } else { n };
         n = match n.checked_add(1) {
             Some(result) => result,
             None => {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-use crate::ez_str::ez_strlen;
+use crate::ez_str::ez_strnlen;
 use ::errno::{Errno, set_errno};
 use ::libc::EINVAL;
 use ::std::{ffi::c_char, ptr::null_mut};
@@ -14,7 +14,7 @@ pub extern "C" fn ez_strncpy(target: *mut c_char, str_: *const c_char, n: usize)
         return target;
     }
     let n = {
-        let str_len = unsafe { ez_strlen(str_) };
+        let str_len = unsafe { ez_strnlen(str_, n) };
         if str_len < n { str_len } else { n }
     };
     _strncpy(target, str_, n)

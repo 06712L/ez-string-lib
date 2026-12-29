@@ -26,7 +26,7 @@ unsafe extern "C" {
     pub fn ez_strlen(str_: *const ::std::ffi::c_char) -> usize;
 }
 unsafe extern "C" {
-    #[doc = " @brief\n\n @param str\n @param maxlen\n @return size_t"]
+    #[doc = " @brief get the string length up to a maximum number of characters\n\n @param str string to measure\n @param maxlen maximum number of characters to examine\n @return size_t the string length, or maxlen if the null character is not\n found within maxlen characters\n @retval (SIZE_MAX - 1) str is NULL; also set errno to EINVAL\n @retval 0 maxlen is 0; errno is unchanged\n\n @see ez_strlen()"]
     pub fn ez_strnlen(str_: *const ::std::ffi::c_char, maxlen: usize) -> usize;
 }
 pub const ez_strcmp_error_code_EZ_STRCMP_NULL: ez_strcmp_error_code = 256;
@@ -46,7 +46,7 @@ unsafe extern "C" {
     ) -> *mut ::std::ffi::c_char;
 }
 unsafe extern "C" {
-    #[doc = " @brief copy a limited number of characters from a string to the target\n\n @param target destination buffer\n @param str source string\n @param n maximum number of characters to copy\n @return char* a pointer to the target\n @retval NULL either argument is NULL; also set errno to EINVAL\n\n @note if n is 0, return target and do nothing\n @note if n is not 0, append a null terminator to the target string\n @note if target equal str, return target and do nothing\n\n @see ez_memcpy()"]
+    #[doc = " @brief copy a limited number of characters from a string to the target\n\n @param target destination buffer\n @param str source string\n @param n maximum number of characters to copy\n @return char* a pointer to the target\n @retval NULL either argument is NULL; also set errno to EINVAL\n\n @note if n is 0, return target and do nothing\n @note if n is not 0, append a null terminator to the target string\n @note if target and str are the same pointer, return target and do nothing\n\n @see ez_memcpy()"]
     pub fn ez_strncpy(
         target: *mut ::std::ffi::c_char,
         str_: *const ::std::ffi::c_char,
@@ -104,7 +104,7 @@ unsafe extern "C" {
 pub const ez_strreplace_replace_mode_EZ_STRREPLACE_FIRST: ez_strreplace_replace_mode = 0;
 pub const ez_strreplace_replace_mode_EZ_STRREPLACE_LAST: ez_strreplace_replace_mode = 1;
 pub const ez_strreplace_replace_mode_EZ_STRREPLACE_ALL: ez_strreplace_replace_mode = 2;
-#[doc = " @brief specifies which occurrences to replace\n\n @enum ez_strreplace_replace_mode\n @var EZ_STRREPLACE_FIRST replace the first occurrence\n @var EZ_STRREPLACE_LAST replace the last occurrence\n @var EZ_STRREPLACE_ALL replace all occurrences"]
+#[doc = " @brief specify which occurrences to replace\n\n @enum ez_strreplace_replace_mode\n @var EZ_STRREPLACE_FIRST replace the first occurrence\n @var EZ_STRREPLACE_LAST replace the last occurrence\n @var EZ_STRREPLACE_ALL replace all occurrences"]
 pub type ez_strreplace_replace_mode = ::std::ffi::c_uint;
 unsafe extern "C" {
     #[doc = " @brief replace occurrences of a target string with a replacement string\n\n @param str source string\n @param target_str the target string\n @param replace_str the replacement string\n @param replace_mode choose which occurrence to replace\n @param in_place whether to modify the original string or create a new string\n @param auto_realloc whether to automatically reallocate memory\n @return char* the resulting string\n @retval NULL the target string was not found; errno is unchanged\n @retval NULL an argument is NULL or invalid, or target_str is an empty\n string; also set errno to EINVAL\n @retval NULL memory allocation failed; also set errno to ENOMEM\n @retval NULL integer overflow; also set errno to EOVERFLOW\n\n @note if in_place is false, auto_realloc is ignored\n @note the function always allocates memory, so the caller must always handle\n allocation failure\n @note if in_place is true, the function copies the resulting string to the\n source string and then frees the resulting string\n @note if str is an empty string and all other arguments are valid, the\n result is considered not found rather than an invalid argument\n @note if replace_str is an empty string, the function treats it as a\n deletion operation\n @warning if in_place is false, the returned string must be freed by the\n caller\n @warning if in_place is true and auto_realloc is false, the caller must\n ensure that str has enough capacity\n @warning if in_place is true and auto_realloc is true, the function does not\n update the caller's pointer; the caller must use the returned pointer\n\n @see EZ_STRREPLACE_FIRST\n @see EZ_STRREPLACE_LAST\n @see EZ_STRREPLACE_ALL"]
@@ -155,7 +155,7 @@ unsafe extern "C" {
 pub const ez_memcmp_error_code_EZ_MEMCMP_NULL: ez_memcmp_error_code = 256;
 pub type ez_memcmp_error_code = ::std::ffi::c_uint;
 unsafe extern "C" {
-    #[doc = " @brief compare two memory areas\n\n @param mem1 first memory area\n @param mem2 second memory area\n @param n number of bytes to compare\n @return int the difference between the first differing bytes\n @retval 0 the memory areas are equal\n @retval 0 n is 0, whether or not either memory area is NULL; errno is\n unchanged\n @retval 256 (EZ_MEMCMP_NULL) either memory area is NULL; also set errno to\n EINVAL\n\n @note the function does not check for a null character, so ensure n is\n trustworthy\n\n @see ez_strcmp()\n @see EZ_MEMCMP_NULL"]
+    #[doc = " @brief compare two memory areas\n\n @param mem1 first memory area\n @param mem2 second memory area\n @param n number of bytes to compare\n @return int the difference between the first differing bytes\n @retval 0 the memory areas are equal\n @retval 0 n is 0; errno is unchanged\n @retval 256 (EZ_MEMCMP_NULL) either memory area is NULL; also set errno to\n EINVAL\n\n @note the function does not check for a null character, so ensure n is\n trustworthy\n\n @see ez_strcmp()\n @see EZ_MEMCMP_NULL"]
     pub fn ez_memcmp(
         mem1: *const ::std::ffi::c_void,
         mem2: *const ::std::ffi::c_void,
