@@ -15,6 +15,7 @@ mod strcmp;
 mod strcpy;
 mod strdup;
 mod strlen;
+mod strnlen;
 mod strncpy;
 mod strndup;
 mod strrchr;

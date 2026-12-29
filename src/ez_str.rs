@@ -25,6 +25,10 @@ unsafe extern "C" {
     #[doc = " @brief get the string length\n\n @param str string to measure\n @return size_t the string length\n @retval (SIZE_MAX - 1) str is NULL; also set errno to EINVAL"]
     pub fn ez_strlen(str_: *const ::std::ffi::c_char) -> usize;
 }
+unsafe extern "C" {
+    #[doc = " @brief\n\n @param str\n @param maxlen\n @return size_t"]
+    pub fn ez_strnlen(str_: *const ::std::ffi::c_char, maxlen: usize) -> usize;
+}
 pub const ez_strcmp_error_code_EZ_STRCMP_NULL: ez_strcmp_error_code = 256;
 pub type ez_strcmp_error_code = ::std::ffi::c_uint;
 unsafe extern "C" {

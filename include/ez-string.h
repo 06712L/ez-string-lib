@@ -3,7 +3,7 @@
  * @author bananah2odev@gmail.com
  * @brief ez-string-lib header
  * @version 0.0.1-alpha.1
- * @date 2026-12-28
+ * @date 2026-12-29
  *
  * @copyright Copyright (c) 2026 Xie
  *
@@ -32,6 +32,20 @@ extern "C" {
  * @retval (SIZE_MAX - 1) str is NULL; also set errno to EINVAL
  */
 size_t ez_strlen(const char *str);
+
+/**
+ * @brief get the string length up to a maximum number of characters
+ *
+ * @param str string to measure
+ * @param maxlen maximum number of characters to examine
+ * @return size_t the string length, or maxlen if the null character is not
+ * found within maxlen characters
+ * @retval (SIZE_MAX - 1) str is NULL; also set errno to EINVAL
+ * @retval 0 maxlen is 0; errno is unchanged
+ *
+ * @see ez_strlen()
+ */
+size_t ez_strnlen(const char *str, size_t maxlen);
 
 enum ez_strcmp_error_code {
 	EZ_STRCMP_NULL = 256,
@@ -75,7 +89,7 @@ char *ez_strcpy(char *target, const char *str);
  *
  * @note if n is 0, return target and do nothing
  * @note if n is not 0, append a null terminator to the target string
- * @note if target equal str, return target and do nothing
+ * @note if target and str are the same pointer, return target and do nothing
  *
  * @see ez_memcpy()
  */
@@ -213,7 +227,7 @@ char *ez_strncat(char *target, const char *src, size_t n, const bool in_place,
                  const bool auto_realloc);
 
 /**
- * @brief specifies which occurrences to replace
+ * @brief specify which occurrences to replace
  *
  * @enum ez_strreplace_replace_mode
  * @var EZ_STRREPLACE_FIRST replace the first occurrence
@@ -359,8 +373,7 @@ enum ez_memcmp_error_code {
  * @param n number of bytes to compare
  * @return int the difference between the first differing bytes
  * @retval 0 the memory areas are equal
- * @retval 0 n is 0, whether or not either memory area is NULL; errno is
- * unchanged
+ * @retval 0 n is 0; errno is unchanged
  * @retval 256 (EZ_MEMCMP_NULL) either memory area is NULL; also set errno to
  * EINVAL
  *
