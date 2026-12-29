@@ -1,6 +1,6 @@
-use ::std::ffi::c_char;
-use ::errno::{set_errno, Errno};
+use ::errno::{Errno, set_errno};
 use ::libc::EINVAL;
+use ::std::ffi::c_char;
 
 const USIZE_MAX_M1: usize = usize::MAX - 1;
 
