@@ -14,8 +14,7 @@ pub extern "C" fn ez_strndup(str_: *mut c_char, mut n: usize) -> *mut c_char {
         return null_mut();
     }
     let result: *mut c_char = unsafe {
-        let len = ez_strnlen(str_, n);
-        n = if len < n { len } else { n };
+        n = ez_strnlen(str_, n);
         n = match n.checked_add(1) {
             Some(result) => result,
             None => {
