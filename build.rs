@@ -2,7 +2,7 @@ use ::std::fs;
 
 fn main() {
     let bindgen = bindgen::Builder::default()
-        .header("include/ez-string.h")
+        .header("src/include/ez-string.h")
         .ctypes_prefix("::std::ffi")
         .generate()
         .expect("Unable to generate bindings");
