@@ -15,11 +15,9 @@ pub extern "C" fn ez_strlen(str_: *const c_char) -> usize {
             return 0;
         }
         let mut ptr: *const u8 = str_.cast();
-        let mut len: usize = 0;
         while ptr.read() != b'\0' {
-            len += 1;
             ptr = ptr.add(1);
         }
-        len
+        ptr.addr() - str_.addr()
     }
 }
