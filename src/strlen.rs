@@ -2,13 +2,13 @@
 use ::errno::{Errno, set_errno};
 use ::std::ffi::c_char;
 
-const size_max_m1: usize = usize::MAX - 1;
+const USIZE_MAX_M1: usize = usize::MAX - 1;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_strlen(str_: *const c_char) -> usize {
     if str_.is_null() {
         set_errno(Errno(libc::EINVAL));
-        return size_max_m1;
+        return USIZE_MAX_M1;
     }
     unsafe {
         if str_.cast::<u8>().read() == b'\0' {
