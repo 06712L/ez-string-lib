@@ -1,6 +1,6 @@
-use ::std::{ffi::c_void, ptr::null_mut};
 use ::errno::{Errno, set_errno};
 use ::libc::EINVAL;
+use ::std::{ffi::c_void, ptr::null_mut};
 
 #[unsafe(no_mangle)]
 pub extern "C" fn ez_memcpy(target: *mut c_void, src: *const c_void, n: usize) -> *mut c_void {
@@ -13,7 +13,10 @@ pub extern "C" fn ez_memcpy(target: *mut c_void, src: *const c_void, n: usize) -
     }
     unsafe {
         for i in 0..n {
-            target.add(i).cast::<u8>().write(src.add(i).cast::<u8>().read());
+            target
+                .add(i)
+                .cast::<u8>()
+                .write(src.add(i).cast::<u8>().read());
         }
     }
     target

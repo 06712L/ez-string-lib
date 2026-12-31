@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-use ::libc::{EINVAL, strlen, memcpy};
+use ::libc::{EINVAL, memcpy, strlen};
 use ::std::{
     ffi::{CStr, c_char},
     ptr::{null, null_mut},
@@ -140,6 +140,9 @@ fn u16_copy() {
             memcpy((&raw mut n).cast(), (&raw const num).cast(), N);
             n
         };
-        assert_eq!(ez_test, std_test, "num: {num}, ez_test: {ez_test}, std_test: {std_test}");
+        assert_eq!(
+            ez_test, std_test,
+            "num: {num}, ez_test: {ez_test}, std_test: {std_test}"
+        );
     }
 }
