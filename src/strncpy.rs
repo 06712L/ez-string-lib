@@ -9,7 +9,7 @@ pub extern "C" fn ez_strncpy(target: *mut c_char, str_: *const c_char, n: usize)
         set_errno(Errno(EINVAL));
         return null_mut();
     }
-    if n == 0 || target as *const c_char == str_ {
+    if n == 0 || target.cast_const() == str_ {
         return target;
     }
     _strncpy(target, str_, n)
