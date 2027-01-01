@@ -12,12 +12,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Install rustup
-        run: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-
-      - name: Install rustfmt and cargo
-        run: rustup component add rustfmt cargo
-
       - name: Start format
         run: cargo fmt
 
