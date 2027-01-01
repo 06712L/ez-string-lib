@@ -24,14 +24,14 @@ test_errno!(
 
 test_errno!(
     haystack_null_char,
-    ez_strstr(test_str[23].as_ptr(), test_str[0].as_ptr()),
+    ez_strstr("\0".as_ptr().cast(), test_str[0].as_ptr()),
     null_mut(),
     0
 );
 
 test_errno!(
     needle_null_char,
-    ez_strstr(test_str[0].as_ptr(), test_str[23].as_ptr()),
+    ez_strstr(test_str[0].as_ptr(), "\0".as_ptr().cast()),
     test_str[0].as_ptr().cast_mut(),
     0
 );
